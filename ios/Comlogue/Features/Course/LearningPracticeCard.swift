@@ -73,14 +73,14 @@ private struct LearningPracticeReflection: View {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("How did it go in real life?").font(.display).foregroundStyle(Theme.ink)
                     Text(practice.focus).font(.subheadline).foregroundStyle(Theme.inkSecondary)
-                    Text("What did you try?").font(.headlineRounded)
-                    TextField("The conversation and the action you took", text: $tried, axis: .vertical)
-                        .lineLimit(3...7).textFieldStyle(.roundedBorder)
-                        .onChange(of: tried) { _, value in if value.count > 2000 { tried = String(value.prefix(2000)) } }
-                    Text("What did you notice?").font(.headlineRounded)
-                    TextField("What they said or did; what you would try next", text: $noticed, axis: .vertical)
-                        .lineLimit(3...7).textFieldStyle(.roundedBorder)
-                        .onChange(of: noticed) { _, value in if value.count > 2000 { noticed = String(value.prefix(2000)) } }
+                    LearningSpokenInput(courseId: practice.courseId, lessonId: "\(practice.unitId).try", context: practice.context,
+                        fieldId: "tried", label: "What did you try?", hint: "Name the situation and the action you took.",
+                        example: "Before class, I introduced myself with one detail, then asked about them.", text: $tried)
+                        .disabled(saving)
+                    LearningSpokenInput(courseId: practice.courseId, lessonId: "\(practice.unitId).try", context: practice.context,
+                        fieldId: "noticed", label: "What did you notice?", hint: "What did they say or do? What will you try next?",
+                        example: "They asked about the detail. Next time I'll leave more space for their answer.", text: $noticed)
+                        .disabled(saving)
                     Text("No recording needed. Leave out names and private details. Your account of the conversation is a reflection, not an assessment.")
                         .font(.caption).foregroundStyle(Theme.inkSecondary)
                     if let error { Text(error).foregroundStyle(Theme.danger) }

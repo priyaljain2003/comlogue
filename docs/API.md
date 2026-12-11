@@ -695,3 +695,8 @@ The catalog includes lesson content, context-specific drafts, next-step availabi
 
 
 Course feedback practice: `GET /v1/learning/courses/{course_id}/practice/{unit_id}` accepts `context` and optional `attempt_id`. `POST` to the same route saves `{context, request_id, source_attempt_id, answers: {tried, noticed}}`. It returns `LearningPractice` with the feedback focus, real-world task, previous reflection and next suggested return date. All lessons remain available; a pending return never locks learning. Reflections do not change assessed skill scores.
+
+
+### Course answer dictation
+
+`POST /v1/learning/courses/{course_id}/lessons/{lesson_id}/dictation` accepts authenticated multipart `audio`, `context`, and `field_id`. It requires analysis consent and an actual open-response field, including `.try` reflection fields. Returns `{ "text": "...", "needs_review": true }` without saving any draft or changing progress. The client lets the learner edit, replace or append before saving through the usual endpoints. Audio is limited to 10 MB and two minutes (one second boundary tolerance), is quality-checked, rate-limited and discarded from Comlogue after processing. Unusable audio returns 422, missing consent 403, missing auth 401 and offline-demo dictation 503 (`dictation_unavailable`). Live-provider failures allow the client to retry its local audio until cancelled. Text is capped at 2,000 characters without silent truncation.

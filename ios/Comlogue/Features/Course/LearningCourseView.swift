@@ -236,7 +236,7 @@ private struct LearningLessonView: View {
                         }.card()
                     }
                     if let question = lesson.question {
-                        Text(question).font(.headlineRounded).foregroundStyle(Theme.ink)
+                        LearningCoachPrompt(question: question)
                         ForEach(lesson.choices) { choice in
                             Button {
                                 answers["choice"] = choice.id
@@ -252,22 +252,19 @@ private struct LearningLessonView: View {
                                 .background(answers["choice"] == choice.id ? Theme.indigo.opacity(0.09) : Theme.surface, in: RoundedRectangle(cornerRadius: 16))
                                 .overlay(RoundedRectangle(cornerRadius: 16).stroke(answers["choice"] == choice.id ? Theme.indigo : Theme.stroke))
                                 .multilineTextAlignment(.leading)
-                            }.buttonStyle(.plain)
+                            }.buttonStyle(.plain).disabled(saving)
                         }
                     }
                     if lesson.kind == "speak" || lesson.id == "shape.build" || lesson.id == "land.build" {
                         previousNotes
                     }
                     ForEach(lesson.fields) { field in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(field.label).font(.headlineRounded)
-                            Text(field.hint).font(.caption).foregroundStyle(Theme.inkSecondary)
-                            TextField(field.hint, text: Binding(
+                        LearningSpokenInput(courseId: model.course?.id ?? "", lessonId: lessonId,
+                            context: model.course?.selectedContext ?? "networking", fieldId: field.id,
+                            label: field.label, hint: field.hint, example: field.example, text: Binding(
                                 get: { answers[field.id] ?? "" },
-                                set: { answers[field.id] = String($0.prefix(2000)); completedNow = false }), axis: .vertical)
-                                .lineLimit(3...8).padding(14).background(Theme.surface, in: RoundedRectangle(cornerRadius: 14))
-                                .accessibilityLabel(field.label)
-                        }
+                                set: { answers[field.id] = String($0.prefix(2000)); completedNow = false; message = nil }))
+                            .disabled(saving)
                     }
                     if lesson.kind == "speak" {
                         if lesson.practiceLocked {

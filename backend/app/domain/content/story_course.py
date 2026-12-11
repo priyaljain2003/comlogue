@@ -142,6 +142,10 @@ UNITS = [
     ]},
 ]
 
+from .story_exercises import enrich_lessons  # noqa: E402
+
+enrich_lessons(UNITS, check)
+
 # Return tasks vary the listener and situation while retaining the skill from the feedback.
 for unit, prompt in zip(UNITS, [
     "Introduce yourself to a different person, using one true detail. Apply your feedback focus, then ask about them. What did their response tell you?",
@@ -218,7 +222,7 @@ def register_practice(modules, missions, ModuleDef, MissionDef, PartnerDef):
                 module = ModuleDef(id=module_id, track_id=mission.track_id, index=index,
                                    title=unit["title"], dimension=unit["dimension"], target_behavior=target,
                                    summary=unit["subtitle"], why_it_matters=lesson["teaching"],
-                                   example_text=unit["lessons"][1].get("example") or "I used to give every detail. Now I ask what the listener needs first, then choose one example.",
+                                   example_text=next(x for x in unit["lessons"] if x["kind"] == "write").get("example") or "I used to give every detail. Now I ask what the listener needs first, then choose one example.",
                                    example_explanation="An illustrative example, not a script to memorize. Use a truthful experience of your own.",
                                    missions=(mission,))
                 modules[module.id] = module

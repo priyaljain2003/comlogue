@@ -15,6 +15,7 @@ class LearningField(APIModel):
     id: str
     label: str
     hint: str
+    example: str | None = None
 
 
 class LearningChoice(APIModel):
@@ -105,6 +106,11 @@ class LearningResult(APIModel):
     accepted: bool
     message: str
     course: LearningCourse
+
+
+class LearningDictation(APIModel):
+    text: str
+    needs_review: bool = True
 
 
 class LearningPracticeSubmission(LearningSubmission):

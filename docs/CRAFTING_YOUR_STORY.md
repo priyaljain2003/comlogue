@@ -1,14 +1,14 @@
 # Crafting Your Story
 
-The first named course in Comlogue's learning catalog. A learner finds it in **Courses** or **Practice**, chooses **Networking** or **Interview prep**, and follows a path of 16 short steps. The course is recommended for the conversational, interviews and storytelling goals. Existing goal-based practice remains available.
+The first named course in Comlogue's learning catalog. A learner finds it in **Courses** or **Practice**, chooses **Networking** or **Interview prep**, and follows a path of 24 short steps. The course is recommended for the conversational, interviews and storytelling goals. Existing goal-based practice remains available.
 
 ## What the learner sees
 
 1. A course card: “Crafting Your Story: Tell a story that opens a conversation.”
 2. A learning path with four units, completed checkmarks and a suggested next step. Every lesson is available to explore from the start. No lost hearts, streak punishment or artificial ability percentage.
-3. A small lesson and a check with an explanation; wrong answers invite another try.
-4. A writing exercise with saved drafts and earlier story notes available for reference.
-5. A voice conversation with Alex, using Comlogue's existing consent, audio checks, evidence-linked feedback and retries. A usable completed attempt is required to complete a speaking lesson; the target does not have to be mastered on the first attempt.
+3. Three example-based checks per unit: recognise the skill, repair an answer, and transfer the idea to a different situation. Every choice receives a specific explanation; wrong answers invite another try.
+4. A guided writing or speaking exercise with a concrete example for every field, saved drafts and earlier story notes available for reference.
+5. An animated AI practice partner, Alex, with speaking/listening/thinking states, the spoken question and the latest answer transcript. A voice conversation runs using Comlogue's existing consent, audio checks, evidence-linked feedback and retries. A usable completed attempt is required to complete a speaking lesson; the target does not have to be mastered on the first attempt.
 6. A real-world task with a short reflection. Recording another person is unnecessary. Reflections are self-reports, not independently verified performance evidence.
 
 The interactive screen preview is `docs/previews/crafting-your-story.html`. It uses the actual content, permits exploring any step, and stores only preview state in the viewer's browser. It cannot record, call AI, or update app progress. Generate it with `python backend/scripts/build_story_preview.py`.
@@ -33,6 +33,16 @@ The interactive preview includes “Feedback → real life,” a clearly labeled
 | Make it a conversation | Listen to understand | Match the story to the listener's need | Adapt to what the listener says | Be an archaeologist; ask a genuine follow-up |
 
 The diagram illustrates the five story beats. It is not a measured emotional-intensity graph or a required shape for every conversation. Breathing, confidence, charisma and hiring fit are not inferred from a transcript.
+
+## Spoken answers and the avatar
+
+Every open response in the course and feedback reflection has **Speak my answer** beside the keyboard input. Alex reads the field's question on opening. The learner explicitly starts recording, can pause/resume or discard, then stops to get an editable transcript. Using it requires a separate action to replace or append to the existing draft. Nothing auto-submits, completes a step or raises a score. Each answer is limited to two minutes and 2,000 characters; the server allows one second of recording-boundary tolerance. Leaving the sheet cancels the operation and removes local audio; backgrounding pauses capture.
+
+The authenticated dictation endpoint validates course, context and field, requires existing analysis consent, applies the AI rate limit and a 10 MB file cap, checks audio usability, and reuses the live transcription provider. Comlogue removes temporary server audio on success and failure. The returned text is saved only through the ordinary lesson/reflection endpoints. The offline mock backend returns a clear unavailable response instead of inventing a transcript; its UI offers typing or keyboard dictation. Real microphone/transcription use requires a configured live backend and device testing.
+
+Alex is an original SwiftUI illustration, clearly labelled AI. Mouth motion represents speaking, the listening ring follows the microphone level, and Reduce Motion removes the animation. Audio questions can be stopped or replayed. In assessed practice, the existing partner engine supplies the follow-up and evidence-based feedback. The avatar does not infer emotion or add a separate video service. In the HTML preview, its question can be read by browser speech synthesis; all recording states and sample transcript entry are explicitly demonstrations with the microphone off.
+
+Existing lesson IDs and saved drafts are retained. Each unit adds `.repair` and `.transfer` checks, so earlier progress remains while the total grows from 16 to 24 steps. These knowledge checks measure understanding of an example, not real-world communication skill.
 
 ## Content adaptation
 

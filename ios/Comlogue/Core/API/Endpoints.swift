@@ -105,6 +105,10 @@ extension APIClient {
     // MARK: Profile & course
 
     func learningCatalog() async throws -> LearningCatalog { try await get("/v1/learning/courses") }
+    func dictateLearningAnswer(courseId: String, lessonId: String, context: String, fieldId: String, file: UploadFile) async throws -> LearningDictation {
+        try await upload("/v1/learning/courses/\(courseId)/lessons/\(lessonId)/dictation", file: file,
+                         fields: ["context": context, "field_id": fieldId], timeout: 180)
+    }
     func learningCourse(_ id: String) async throws -> LearningCourse { try await get("/v1/learning/courses/\(id)") }
     func changeLearningContext(_ id: String, context: String) async throws -> LearningCourse {
         try await post("/v1/learning/courses/\(id)/context", body: LearningContextRequest(context: context))

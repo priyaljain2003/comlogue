@@ -20,8 +20,8 @@
     "recommended": false,
     "recommendation": "For networking and interview prep · Free",
     "completed_lessons": 1,
-    "total_lessons": 16,
-    "next_lesson_id": "find.build",
+    "total_lessons": 24,
+    "next_lesson_id": "find.repair",
     "description": "Turn an everyday experience into a clear story, practice it with a listener, and take it into everyday conversations. Four units, at your own pace. Free introductory course.",
     "progress_note": "Steps completed, not a communication score. Your communication profile changes only with conversation evidence.",
     "units": [
@@ -62,31 +62,90 @@
             }
           },
           {
+            "id": "find.repair",
+            "title": "Replace a label with a moment",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "A quality becomes easier to understand when the listener can picture you doing something. Replace one abstract label with an action, rather than adding more flattering words.",
+            "question": "You're meeting someone at a campus event. Which edit gives 'I'm curious' concrete meaning without a long biography?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "I'm curious, motivated and always eager to learn."
+              },
+              {
+                "id": "1",
+                "text": "Curiosity has defined every stage of my personal and professional journey."
+              },
+              {
+                "id": "2",
+                "text": "I kept wondering why my bike gears slipped, so I joined a repair workshop."
+              }
+            ],
+            "fields": [],
+            "example": "Before: 'I'm a creative problem solver.'\nAfter: 'When our cafe queue reached the door, I tested a separate pickup shelf.'\nWhy: the action lets the listener ask what happened next.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
             "id": "find.build",
             "title": "Pick one small moment",
             "kind": "write",
             "minutes": 3,
-            "teaching": "Start with an ordinary question: Where did you grow up? What do you do? How did you meet someone? Choose a moment you are comfortable sharing and one thing you want the listener to understand.",
+            "teaching": "Start with an ordinary question: Where did you grow up? What do you do? How did you meet someone? Choose a moment you are comfortable sharing and one thing you want the listener to understand. Use the examples below as a guide, then write or speak your own truthful version. An everyday experience is enough.",
             "question": null,
             "choices": [],
             "fields": [
               {
                 "id": "moment",
                 "label": "The moment",
-                "hint": "A real experience, small enough to describe in a few sentences."
+                "hint": "A real experience, small enough to describe in a few sentences.",
+                "example": "When our cafe queue reached the door, I tried a separate pickup shelf."
               },
               {
                 "id": "meaning",
                 "label": "What it says about you",
-                "hint": "Curiosity, persistence, care, or another quality, backed by the moment."
+                "hint": "Curiosity, persistence, care, or another quality, backed by the moment.",
+                "example": "I like noticing small problems and testing practical fixes."
               },
               {
                 "id": "opening",
                 "label": "Your opening line",
-                "hint": "Introduce the moment in plain language."
+                "hint": "Introduce the moment in plain language.",
+                "example": "I got interested in operations while trying to untangle the morning queue at our cafe."
               }
             ],
             "example": "I started fixing bikes because mine kept breaking on the way to class. Now I help at a community repair day.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
+            "id": "find.transfer",
+            "title": "Choose a detail for this listener",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "A memorable detail should also answer the question in front of you. Match the example to what the listener wants to understand; keep it truthful.",
+            "question": "An interviewer asks why you enjoy helping customers. Which opening answers their question most directly?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "At our repair day, I helped a nervous first-time rider learn to fix a puncture. I liked making it less intimidating."
+              },
+              {
+                "id": "1",
+                "text": "I've always been passionate about excellence and working with people."
+              },
+              {
+                "id": "2",
+                "text": "I joined a bike club in September. We met on Tuesdays in a building near the library."
+              }
+            ],
+            "fields": [],
+            "example": "Coffee chat: 'I organise community bike repairs. What do you like making or fixing?'\nInterview: 'At our repair day, I organised the queue so volunteers knew which bikes to take next.'\nWhy: the same experience can invite a conversation or demonstrate a relevant action.",
             "mission_id": null,
             "practice_locked": false,
             "status": "available",
@@ -119,12 +178,14 @@
               {
                 "id": "tried",
                 "label": "What did you try?",
-                "hint": "Describe the moment and your action."
+                "hint": "Describe the moment and your action.",
+                "example": "Before class, I introduced myself with one detail and asked what brought them to the course."
               },
               {
                 "id": "noticed",
                 "label": "What did you notice?",
-                "hint": "What did they say or do? What will you try next?"
+                "hint": "What did they say or do? What will you try next?",
+                "example": "They asked about that detail. Next time I'll leave more space for their answer."
               }
             ],
             "example": null,
@@ -170,41 +231,102 @@
             "saved_answers": {}
           },
           {
+            "id": "shape.repair",
+            "title": "Repair the missing connection",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "A timeline says what happened next. A story also explains why an action followed and what it changed. Look for the missing link before adding extra detail.",
+            "question": "In 'Nobody answered our invitation, so I changed it; then more people came,' which detail would best explain the change?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "The invitation used a blue background and was sent on a Tuesday."
+              },
+              {
+                "id": "1",
+                "text": "I replaced the vague event title with who it was for, what we'd do and the time commitment."
+              },
+              {
+                "id": "2",
+                "text": "It was a difficult project, and I worked extremely hard."
+              }
+            ],
+            "fields": [],
+            "example": "Before: 'Our venue cancelled. I made a spreadsheet. The event happened.'\nAfter: 'Our venue cancelled two days before the event. I listed the jobs and asked each volunteer to own one, so we could rebuild the plan quickly.'\nWhy: the action now responds to the problem.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
             "id": "shape.build",
             "title": "Build your five beats",
             "kind": "write",
             "minutes": 3,
-            "teaching": "Use the moment you chose earlier. Write one sentence per beat. Keep the detail that explains the change. An unresolved story can end with what you learned or what you will try next.",
+            "teaching": "Use the moment you chose earlier. Write one sentence per beat. Keep the detail that explains the change. An unresolved story can end with what you learned or what you will try next. Use the examples below as a guide, then write or speak your own truthful version. An everyday experience is enough.",
             "question": null,
             "choices": [],
             "fields": [
               {
                 "id": "before",
                 "label": "Before",
-                "hint": "Every day / At first..."
+                "hint": "Every day / At first...",
+                "example": "Our club handled event jobs informally, so several tasks had no clear owner."
               },
               {
                 "id": "disruption",
                 "label": "Disruption",
-                "hint": "Then one day..."
+                "hint": "Then one day...",
+                "example": "Two days before the event, our venue cancelled."
               },
               {
                 "id": "actions",
                 "label": "Actions",
-                "hint": "Because of that, I..."
+                "hint": "Because of that, I...",
+                "example": "I listed the urgent jobs and asked each volunteer which one they could take."
               },
               {
                 "id": "turning",
                 "label": "Turning point",
-                "hint": "Until finally..."
+                "hint": "Until finally...",
+                "example": "By that evening, every urgent job had a named owner and a next step."
               },
               {
                 "id": "after",
                 "label": "After",
-                "hint": "From then on / What I learned..."
+                "hint": "From then on / What I learned...",
+                "example": "We held a smaller event, and now assign owners before setting the date."
               }
             ],
             "example": "Our club kept missing deadlines. When a venue canceled, we had two days to rebuild the event. I split the work into small jobs and asked each person what they could own. By the next evening, every job had an owner. We now agree on owners before setting a date.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
+            "id": "shape.transfer",
+            "title": "Find the turning point",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "The turning point is the moment the situation meaningfully shifts. The ending tells us what is different afterwards. Those can be separate sentences.",
+            "question": "Your project is still unfinished. Which ending is honest and gives the listener a useful takeaway?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "Everything worked out perfectly and the project was a complete success."
+              },
+              {
+                "id": "1",
+                "text": "That's all. There were lots of other meetings afterwards."
+              },
+              {
+                "id": "2",
+                "text": "We haven't finished yet, but every task now has an owner. Next week we'll check whether that reduced duplication."
+              }
+            ],
+            "fields": [],
+            "example": "Before: our volunteers worked on the same jobs.\nDisruption: a deadline was missed.\nAction: I asked each person to choose one job.\nTurning point: every job finally had an owner.\nAfter: we now assign owners at the first meeting.",
             "mission_id": null,
             "practice_locked": false,
             "status": "available",
@@ -237,12 +359,14 @@
               {
                 "id": "tried",
                 "label": "What did you try?",
-                "hint": "Describe the moment and your action."
+                "hint": "Describe the moment and your action.",
+                "example": "Before class, I introduced myself with one detail and asked what brought them to the course."
               },
               {
                 "id": "noticed",
                 "label": "What did you notice?",
-                "hint": "What did they say or do? What will you try next?"
+                "hint": "What did they say or do? What will you try next?",
+                "example": "They asked about that detail. Next time I'll leave more space for their answer."
               }
             ],
             "example": null,
@@ -288,31 +412,90 @@
             "saved_answers": {}
           },
           {
+            "id": "land.repair",
+            "title": "Cut a detour, keep the meaning",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "Concision is selecting the detail the listener needs. Removing the cause or your action can make a short answer harder to understand.",
+            "question": "You're explaining how you fixed missed deadlines. Which sentence can you cut with the least loss of meaning?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "The meeting room had green chairs."
+              },
+              {
+                "id": "1",
+                "text": "Two people assumed the other was sending the invitations."
+              },
+              {
+                "id": "2",
+                "text": "I assigned one owner to each task and checked in the next day."
+              }
+            ],
+            "fields": [],
+            "example": "Before: 'We met on Tuesday in a room upstairs, and the projector was slow. Nobody knew who owned the task, so I assigned owners.'\nAfter: 'Nobody knew who owned the task, so I asked everyone to take responsibility for one step.'\nWhy: the cause and action survive; the room and projector do not matter to this point.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
             "id": "land.build",
             "title": "Choose what stays",
             "kind": "write",
             "minutes": 3,
-            "teaching": "Return to your story. Keep the details needed to understand the change and remove a detour. Choose a natural place to pause. A shorter story is useful only if the meaning still comes through.",
+            "teaching": "Return to your story. Keep the details needed to understand the change and remove a detour. Choose a natural place to pause. A shorter story is useful only if the meaning still comes through. Use the examples below as a guide, then write or speak your own truthful version. An everyday experience is enough.",
             "question": null,
             "choices": [],
             "fields": [
               {
                 "id": "point",
                 "label": "The one thing to remember",
-                "hint": "What should this listener take away?"
+                "hint": "What should this listener take away?",
+                "example": "Clear ownership matters more than another status meeting."
               },
               {
                 "id": "cut",
                 "label": "One detail you can leave out",
-                "hint": "A detail that does not explain the situation, action or result."
+                "hint": "A detail that does not explain the situation, action or result.",
+                "example": "I'll leave out the room layout; it doesn't explain the missed task."
               },
               {
                 "id": "pause",
                 "label": "Where you will pause",
-                "hint": "For example, before the turning point or before answering a follow-up."
+                "hint": "For example, before the turning point or before answering a follow-up.",
+                "example": "After 'every job had an owner', I'll pause before explaining what changed afterwards."
               }
             ],
             "example": "",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
+            "id": "land.transfer",
+            "title": "Lead with the answer",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "When someone asks for a takeaway, give the takeaway first, then enough evidence to support it. A full five-beat story is not needed for every follow-up.",
+            "question": "After your story, the listener asks, 'What did you learn?' Which answer most directly responds?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "It started three months ago, when I joined the club, which had been running for years."
+              },
+              {
+                "id": "1",
+                "text": "Check assumptions early. We found two people thought the other was booking the room, so I now confirm ownership at the start."
+              },
+              {
+                "id": "2",
+                "text": "Lots of things, really. It was a great learning experience and I grew a lot."
+              }
+            ],
+            "fields": [],
+            "example": "Question: 'What would you do differently?'\nAnswer: 'Agree on owners earlier. We lost a day because two people each thought the other was booking the room.'\nWhy: the first sentence answers; the second explains.",
             "mission_id": null,
             "practice_locked": false,
             "status": "available",
@@ -345,12 +528,14 @@
               {
                 "id": "tried",
                 "label": "What did you try?",
-                "hint": "Describe the moment and your action."
+                "hint": "Describe the moment and your action.",
+                "example": "Before class, I introduced myself with one detail and asked what brought them to the course."
               },
               {
                 "id": "noticed",
                 "label": "What did you notice?",
-                "hint": "What did they say or do? What will you try next?"
+                "hint": "What did they say or do? What will you try next?",
+                "example": "They asked about that detail. Next time I'll leave more space for their answer."
               }
             ],
             "example": null,
@@ -396,31 +581,90 @@
             "saved_answers": {}
           },
           {
+            "id": "connect.repair",
+            "title": "Follow up without taking over",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "A connected question picks up the other person's words. You can also share a related experience, but first make room to understand theirs.",
+            "question": "A classmate says, 'I tried volunteering, but I felt lost on my first day.' Which reply explores their experience without assuming how they felt?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "I volunteer too. My first day was amazing, so you should keep going."
+              },
+              {
+                "id": "1",
+                "text": "You must be shy. Try being more confident next time."
+              },
+              {
+                "id": "2",
+                "text": "What part felt unclear: the task, who to ask, or something else?"
+              }
+            ],
+            "fields": [],
+            "example": "They say: 'I changed teams because I wanted more hands-on work.'\nLess connected: 'I changed teams too! Let me tell you why.'\nMore connected: 'What kind of hands-on work were you hoping for?'\nWhy: the question follows their stated motivation.",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
             "id": "connect.build",
             "title": "Same story, different listener",
             "kind": "write",
             "minutes": 3,
-            "teaching": "Imagine the listener's question first. Choose the part of your story that speaks to it. A coffee chat may need a brief opening and a question; an interviewer may need your specific action and result.",
+            "teaching": "Imagine the listener's question first. Choose the part of your story that speaks to it. A coffee chat may need a brief opening and a question; an interviewer may need your specific action and result. Use the examples below as a guide, then write or speak your own truthful version. An everyday experience is enough.",
             "question": null,
             "choices": [],
             "fields": [
               {
                 "id": "need",
                 "label": "What is this listener asking about?",
-                "hint": "Use their actual words or a realistic question."
+                "hint": "Use their actual words or a realistic question.",
+                "example": "They said they want to work more directly with customers."
               },
               {
                 "id": "detail",
                 "label": "Which part of your story helps?",
-                "hint": "One relevant, truthful detail."
+                "hint": "One relevant, truthful detail.",
+                "example": "I'll share the part of our repair day where I taught someone to fix a puncture, rather than the event budget."
               },
               {
                 "id": "question",
                 "label": "Your follow-up question",
-                "hint": "Something that builds on what they shared."
+                "hint": "Something that builds on what they shared.",
+                "example": "What part of working with customers do you most want to do again?"
               }
             ],
             "example": "",
+            "mission_id": null,
+            "practice_locked": false,
+            "status": "available",
+            "saved_answers": {}
+          },
+          {
+            "id": "connect.transfer",
+            "title": "Let the reply change your next move",
+            "kind": "check",
+            "minutes": 2,
+            "teaching": "Listening shows up in the next turn: your response uses the new information. You do not have to ask endless questions; sometimes a relevant offer or short story is useful.",
+            "question": "In an interview, the interviewer clarifies: 'I'm interested in how you explained the change to your teammates.' What do you say next?",
+            "choices": [
+              {
+                "id": "0",
+                "text": "I first asked what concerned them, then used a before-and-after example of one task. Two people asked for a checklist, so I made one."
+              },
+              {
+                "id": "1",
+                "text": "As I said, the project achieved a great result. Let me repeat the outcome."
+              },
+              {
+                "id": "2",
+                "text": "Before I answer, tell me all your team's communication problems."
+              }
+            ],
+            "fields": [],
+            "example": "You ask what was unclear. They say, 'The task was fine; I just didn't know who to ask for help.'\nConnected reply: 'Would it help to ask the organiser for a named contact before your next shift?'\nWhy: the suggestion responds to their answer rather than your first guess.",
             "mission_id": null,
             "practice_locked": false,
             "status": "available",
@@ -453,12 +697,14 @@
               {
                 "id": "tried",
                 "label": "What did you try?",
-                "hint": "Describe the moment and your action."
+                "hint": "Describe the moment and your action.",
+                "example": "Before class, I introduced myself with one detail and asked what brought them to the course."
               },
               {
                 "id": "noticed",
                 "label": "What did you notice?",
-                "hint": "What did they say or do? What will you try next?"
+                "hint": "What did they say or do? What will you try next?",
+                "example": "They asked about that detail. Next time I'll leave more space for their answer."
               }
             ],
             "example": null,

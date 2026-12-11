@@ -19,7 +19,7 @@ def test_catalog_discovery_and_backward_compatibility(client):
     catalog = client.get("/v1/learning/courses", headers=headers).json()
     assert len(catalog["courses"]) == 1
     assert catalog["courses"][0]["id"] == COURSE_ID
-    assert catalog["courses"][0]["total_lessons"] == 16
+    assert catalog["courses"][0]["total_lessons"] == 24
     legacy = client.get("/v1/course", headers=headers).json()
     assert len(legacy["modules"]) == 4 and legacy["track"]["id"] == "business"
     detail = client.get(BASE, headers=headers).json()
@@ -46,7 +46,7 @@ def test_checks_drafts_and_contexts_are_persistent_and_isolated(client):
     answers = {"moment": "I fixed a bike", "meaning": "I like figuring out problems", "opening": "I learned to repair bikes"}
     saved = submit(client, headers, "find.build", answers, action="draft").json()
     assert saved["course"]["completed_lessons"] == 1
-    assert saved["course"]["units"][0]["lessons"][1]["saved_answers"] == answers
+    assert saved["course"]["units"][0]["lessons"][2]["saved_answers"] == answers
     assert submit(client, headers, "find.build", {"moment": "x"}).status_code == 422
     assert submit(client, headers, "find.build", {"moment": "x" * 2001}).status_code == 422
     assert submit(client, headers, "find.build", {"secret": "not a field"}).status_code == 422
@@ -56,12 +56,12 @@ def test_checks_drafts_and_contexts_are_persistent_and_isolated(client):
     assert client.get(BASE, headers=headers).json()["selected_context"] == "interviews"
     restored = client.post(f"{BASE}/context", headers=headers, json={"context": "networking"}).json()
     assert restored["completed_lessons"] == 2
-    assert restored["units"][0]["lessons"][1]["saved_answers"] == answers
+    assert restored["units"][0]["lessons"][2]["saved_answers"] == answers
     exported = client.get("/v1/me/export", headers=headers).json()
     assert exported["learning"]["courses"][0]["context"] == "networking"
     assert any(row["answers"] == answers for row in exported["learning"]["lessons"])
     assert client.get(BASE, headers=other).json()["completed_lessons"] == 1
-    assert client.get(BASE, headers=other).json()["units"][0]["lessons"][1]["saved_answers"] == {}
+    assert client.get(BASE, headers=other).json()["units"][0]["lessons"][2]["saved_answers"] == {}
     assert client.post(f"{BASE}/context", headers=headers, json={"context": "invalid"}).status_code == 422
     assert submit(client, headers, "missing").status_code == 404
     assert client.get("/v1/course", headers=headers).json()["track"]["id"] == "business"
@@ -69,7 +69,7 @@ def test_checks_drafts_and_contexts_are_persistent_and_isolated(client):
                        json={"module_id": f"{COURSE_ID}.networking.find"}).status_code == 404
 
 
-def test_all_16_steps_speaking_feedback_and_retry_idempotence(client, audio_dir):
+def test_all_24_steps_speaking_feedback_and_retry_idempotence(client, audio_dir):
     headers = signup(client)
     client.post("/v1/billing/dev-grant", headers=headers, json={"tier": "pro"})
     before_profile = client.get("/v1/profile", headers=headers).json()
@@ -103,11 +103,11 @@ def test_all_16_steps_speaking_feedback_and_retry_idempotence(client, audio_dir)
             assert response.json()["course"]["completed_lessons"] == count
             assert submit(client, headers, lesson["id"], answers).json()["course"]["completed_lessons"] == count
     complete = client.get(BASE, headers=headers).json()
-    assert complete["completed_lessons"] == 16 and complete["next_lesson_id"] is None
+    assert complete["completed_lessons"] == 24 and complete["next_lesson_id"] is None
     assert all(x["status"] == "completed" for unit in complete["units"] for x in unit["lessons"])
     assert client.get("/v1/profile", headers=headers).json()["dimensions"] == before_profile["dimensions"]
     with client.app.state.services.session_factory() as db:
-        assert len(list(db.scalars(select(LearningProgress)))) == 16
+        assert len(list(db.scalars(select(LearningProgress)))) == 24
     assert client.delete("/v1/me", headers=headers).status_code == 204
     with client.app.state.services.session_factory() as db:
         assert list(db.scalars(select(LearningProgress))) == []
