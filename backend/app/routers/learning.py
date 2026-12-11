@@ -7,11 +7,13 @@ from ..learning_schemas import (
     LearningCatalog,
     LearningContextRequest,
     LearningCourse,
+    LearningPractice,
+    LearningPracticeSubmission,
     LearningResult,
     LearningSubmission,
 )
 from ..models import User
-from ..services import learning
+from ..services import learning, learning_practice
 
 router = APIRouter(prefix="/v1/learning/courses", tags=["learning"])
 
@@ -41,3 +43,16 @@ def complete(course_id: str, lesson_id: str, body: LearningSubmission,
 def draft(course_id: str, lesson_id: str, body: LearningSubmission,
           db: Session = Depends(get_db), user: User = Depends(current_user)):
     return learning.submit(db, user, course_id, lesson_id, body, draft=True)
+
+
+@router.get("/{course_id}/practice/{unit_id}", response_model=LearningPractice)
+def practice(course_id: str, unit_id: str, context: str, attempt_id: str | None = None,
+             db: Session = Depends(get_db), user: User = Depends(current_user)):
+    return learning_practice.practice(db, user, course_id, unit_id, context, attempt_id)
+
+
+@router.post("/{course_id}/practice/{unit_id}", response_model=LearningPractice)
+def record_practice(course_id: str, unit_id: str, body: LearningPracticeSubmission,
+                    db: Session = Depends(get_db), user: User = Depends(current_user)):
+    return learning_practice.record(db, user, course_id, unit_id, body.context, body.answers,
+                                    body.request_id, body.source_attempt_id)

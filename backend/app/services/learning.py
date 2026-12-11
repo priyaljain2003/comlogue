@@ -15,7 +15,7 @@ from ..learning_schemas import (
 from ..models import LearningEnrollment, LearningProgress, MissionAttempt, User
 from ..timeutil import utcnow
 from . import course as course_service
-from . import progress, users
+from . import learning_practice, progress, users
 
 
 def definition(course_id):
@@ -65,7 +65,7 @@ def detail(db: Session, user: User, course_id: str, context: str | None = None) 
                 status, _ = course_service.mission_status(user, MISSIONS[mission_id], {}, free_id, users.is_pro(user))
                 locked = status == "locked"
             lessons.append({**{k: v for k, v in lesson.items() if k not in ("answer", "explanation")},
-                            "status": "completed" if done else ("available" if next_id == lesson["id"] else "locked"),
+                            "status": "completed" if done else "available",
                             "saved_answers": row.answers if row else {}, "mission_id": mission_id,
                             "practice_locked": locked})
         units.append({**{k: v for k, v in unit.items() if k != "lessons"}, "lessons": lessons})
@@ -78,6 +78,8 @@ def detail(db: Session, user: User, course_id: str, context: str | None = None) 
         + (" · Free" if course["practice_access"] == "free" else ""),
         completed_lessons=completed, total_lessons=total, next_lesson_id=next_id,
         description=course["description"], units=units,
+        return_practice=[learning_practice.practice(db, user, course_id, u["id"], context)
+                         for u in course["units"] if learning_practice.entries(db, user, course_id, u["id"], context)],
         progress_note="Steps completed, not a communication score. Your communication profile changes only with conversation evidence.")
 
 
@@ -106,8 +108,6 @@ def submit(db, user, course_id, lesson_id, body: LearningSubmission, *, draft=Fa
         raise not_found("Lesson")
     current = detail(db, user, course_id, context)
     visible = next(item for unit in current.units for item in unit.lessons if item.id == lesson_id)
-    if visible.status == "locked":
-        raise conflict("Finish the current step first. Completed steps are always available to revisit.")
     allowed = {f["id"] for f in lesson["fields"]} | ({"choice"} if lesson["kind"] == "check" else set())
     if body.answers.keys() - allowed:
         raise validation("This response contains a field that is not part of the lesson.")
@@ -132,9 +132,10 @@ def submit(db, user, course_id, lesson_id, body: LearningSubmission, *, draft=Fa
     if not draft and row.completed_at is None:
         row.completed_at = utcnow()
         if lesson["kind"] == "real_life":
-            progress.log_activity(db, user.id, "real_life", lesson["title"], lesson["minutes"],
-                                  f"{course_id}.{context}.{lesson_id}")
-            progress.award(db, user.id, "first_real_life")
+            db.flush()
+            unit_id = next(u["id"] for u in course["units"] if any(item["id"] == lesson_id for item in u["lessons"]))
+            learning_practice.record(db, user, course_id, unit_id, context, body.answers,
+                                     f"lesson:{course_id}:{context}:{lesson_id}")
         else:
             # Spoken attempts already contribute to practice days; reading and quiz taps do not inflate them.
             progress.log_activity(db, user.id, "lesson_completed", lesson["title"], 0, f"{course_id}.{lesson_id}")

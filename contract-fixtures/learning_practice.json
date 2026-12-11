@@ -1,0 +1,18 @@
+{
+  "course_id": "crafting_your_story",
+  "context": "networking",
+  "unit_id": "find",
+  "title": "Find your story",
+  "mission_id": "crafting_your_story.networking.find.practice",
+  "source_attempt_id": null,
+  "focus": "Introduce yourself with one specific detail, then leave room for the other person.",
+  "prompt": "Introduce yourself to a different person, using one true detail. Apply your feedback focus, then ask about them. What did their response tell you? No recording is needed. Leave out names and private details.",
+  "completed_conversations": 1,
+  "due_at": "2026-12-14T07:43:12Z",
+  "is_due": false,
+  "previous_reflection": {
+    "tried": "I introduced myself with one concrete detail.",
+    "noticed": "They asked about the repair project I mentioned.",
+    "focus": "Introduce yourself with one specific detail, then leave room for the other person."
+  }
+}

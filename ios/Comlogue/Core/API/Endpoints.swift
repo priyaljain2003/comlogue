@@ -114,6 +114,15 @@ extension APIClient {
         return try await post("/v1/learning/courses/\(courseId)/lessons/\(lessonId)/\(action)", body: body)
     }
 
+    func learningPractice(courseId: String, unitId: String, context: String, attemptId: String? = nil) async throws -> LearningPractice {
+        var query = ["context": context]
+        if let attemptId { query["attempt_id"] = attemptId }
+        return try await get("/v1/learning/courses/\(courseId)/practice/\(unitId)", query: query)
+    }
+    func recordLearningPractice(courseId: String, unitId: String, body: LearningPracticeSubmission) async throws -> LearningPractice {
+        try await post("/v1/learning/courses/\(courseId)/practice/\(unitId)", body: body)
+    }
+
     func profile() async throws -> Profile { try await get("/v1/profile") }
     func course() async throws -> Course { try await get("/v1/course") }
     func changeTrack(_ track: TrackId) async throws -> Course { try await post("/v1/course/track", body: TrackChangeRequest(track: track)) }

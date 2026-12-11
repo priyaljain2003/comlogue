@@ -2484,6 +2484,141 @@
           }
         }
       }
+    },
+    "/v1/learning/courses/{course_id}/practice/{unit_id}": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Practice",
+        "operationId": "practice_v1_learning_courses__course_id__practice__unit_id__get",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Context"
+            }
+          },
+          {
+            "name": "attempt_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Attempt Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningPractice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Record Practice",
+        "operationId": "record_practice_v1_learning_courses__course_id__practice__unit_id__post",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningPracticeSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningPractice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -5242,6 +5377,14 @@
             },
             "type": "array",
             "title": "Units"
+          },
+          "return_practice": {
+            "items": {
+              "$ref": "#/components/schemas/LearningPractice"
+            },
+            "type": "array",
+            "title": "Return Practice",
+            "default": []
           }
         },
         "type": "object",
@@ -5469,6 +5612,140 @@
           "status"
         ],
         "title": "LearningLesson"
+      },
+      "LearningPractice": {
+        "properties": {
+          "course_id": {
+            "type": "string",
+            "title": "Course Id"
+          },
+          "context": {
+            "type": "string",
+            "title": "Context"
+          },
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "mission_id": {
+            "type": "string",
+            "title": "Mission Id"
+          },
+          "source_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attempt Id"
+          },
+          "focus": {
+            "type": "string",
+            "title": "Focus"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "completed_conversations": {
+            "type": "integer",
+            "title": "Completed Conversations"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "is_due": {
+            "type": "boolean",
+            "title": "Is Due"
+          },
+          "previous_reflection": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Reflection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "course_id",
+          "context",
+          "unit_id",
+          "title",
+          "mission_id",
+          "source_attempt_id",
+          "focus",
+          "prompt",
+          "completed_conversations",
+          "due_at",
+          "is_due",
+          "previous_reflection"
+        ],
+        "title": "LearningPractice"
+      },
+      "LearningPracticeSubmission": {
+        "properties": {
+          "context": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Context"
+          },
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Answers"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "source_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attempt Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context",
+          "request_id"
+        ],
+        "title": "LearningPracticeSubmission"
       },
       "LearningResult": {
         "properties": {

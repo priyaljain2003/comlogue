@@ -74,6 +74,11 @@ def main() -> None:
         save("learning_result.json", client.post(
             "/v1/learning/courses/crafting_your_story/lessons/find.notice/complete", headers=headers,
             json={"context": "networking", "answers": {"choice": "1"}}))
+        save("learning_practice.json", client.post(
+            "/v1/learning/courses/crafting_your_story/practice/find", headers=headers,
+            json={"context": "networking", "request_id": "fixture-practice-001",
+                  "answers": {"tried": "I introduced myself with one concrete detail.",
+                              "noticed": "They asked about the repair project I mentioned."}}))
         save("recording_rules.json", client.get("/v1/meta/recording-rules", params={"region": "US-CA"},
                                                 headers=headers))
         save("voice_reference_result.json",

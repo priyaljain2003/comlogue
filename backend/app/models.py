@@ -234,6 +234,22 @@ class LearningProgress(Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
+class LearningPracticeEntry(Base):
+    """A self-reported real conversation, tied to a feedback focus, never an ability estimate."""
+    __tablename__ = "learning_practice_entries"
+    __table_args__ = (UniqueConstraint("user_id", "request_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(40), index=True)
+    request_id: Mapped[str] = mapped_column(String(160))
+    course_id: Mapped[str] = mapped_column(String(80))
+    context: Mapped[str] = mapped_column(String(40))
+    unit_id: Mapped[str] = mapped_column(String(80))
+    source_attempt_id: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    focus: Mapped[str] = mapped_column(Text)
+    answers: Mapped[dict[str, str]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class MissionAttempt(Base):
     __tablename__ = "mission_attempts"
 

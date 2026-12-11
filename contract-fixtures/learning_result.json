@@ -104,7 +104,7 @@
             "example": null,
             "mission_id": "crafting_your_story.networking.find.practice",
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -130,7 +130,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           }
         ]
@@ -166,7 +166,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -207,7 +207,7 @@
             "example": "Our club kept missing deadlines. When a venue canceled, we had two days to rebuild the event. I split the work into small jobs and asked each person what they could own. By the next evening, every job had an owner. We now agree on owners before setting a date.",
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -222,7 +222,7 @@
             "example": null,
             "mission_id": "crafting_your_story.networking.shape.practice",
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -248,7 +248,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           }
         ]
@@ -284,7 +284,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -315,7 +315,7 @@
             "example": "",
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -330,7 +330,7 @@
             "example": null,
             "mission_id": "crafting_your_story.networking.land.practice",
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -356,7 +356,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           }
         ]
@@ -392,7 +392,7 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -423,7 +423,7 @@
             "example": "",
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -438,7 +438,7 @@
             "example": null,
             "mission_id": "crafting_your_story.networking.connect.practice",
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           },
           {
@@ -464,11 +464,12 @@
             "example": null,
             "mission_id": null,
             "practice_locked": false,
-            "status": "locked",
+            "status": "available",
             "saved_answers": {}
           }
         ]
       }
-    ]
+    ],
+    "return_practice": []
   }
 }

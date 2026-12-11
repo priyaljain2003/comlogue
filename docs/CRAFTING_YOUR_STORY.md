@@ -5,13 +5,23 @@ The first named course in Comlogue's learning catalog. A learner finds it in **C
 ## What the learner sees
 
 1. A course card: “Crafting Your Story: Tell a story that opens a conversation.”
-2. A learning path with four units, completed checkmarks and one next step. All completed steps can be revisited. No lost hearts, streak punishment or artificial ability percentage.
+2. A learning path with four units, completed checkmarks and a suggested next step. Every lesson is available to explore from the start. No lost hearts, streak punishment or artificial ability percentage.
 3. A small lesson and a check with an explanation; wrong answers invite another try.
 4. A writing exercise with saved drafts and earlier story notes available for reference.
 5. A voice conversation with Alex, using Comlogue's existing consent, audio checks, evidence-linked feedback and retries. A usable completed attempt is required to complete a speaking lesson; the target does not have to be mastered on the first attempt.
 6. A real-world task with a short reflection. Recording another person is unnecessary. Reflections are self-reports, not independently verified performance evidence.
 
 The interactive screen preview is `docs/previews/crafting-your-story.html`. It uses the actual content, permits exploring any step, and stores only preview state in the viewer's browser. It cannot record, call AI, or update app progress. Generate it with `python backend/scripts/build_story_preview.py`.
+
+## Feedback becomes a learning loop
+
+After an assessable course speaking attempt, the feedback screen places a real-world practice card immediately after the existing “Next time” suggestion. The practice focus comes from that actual attempt's `one_change` (or its stated target when no change is supplied). The unit supplies a concrete context in which to try it. The existing strengths and linked evidence remain below, and the retry action stays available.
+
+“I tried it — reflect” saves what the learner tried and noticed. It completes only the associated real-life lesson and records a self-reported conversation. Three days later the card invites the learner to apply the skill with a different person or situation. Earlier practice is welcome. The previous reflection remains available for comparison, and every saved conversation schedules the next return. Upcoming and due returns also appear on the course path. These are in-app invitations; no new push-notification behavior is added.
+
+Three days is a pilot scheduling choice, not a validated optimal interval. Course completion and self-reported practice are separate from observed communication improvement. Unusable feedback cannot produce an attempt-derived practice focus. Every lesson remains open regardless of outstanding returns.
+
+The interactive preview includes “Feedback → real life,” a clearly labeled fictional feedback example and a return-visit preview. It cannot assess audio.
 
 ## Curriculum
 
@@ -34,9 +44,9 @@ The deck's unexplained “whisper experiment” is not implemented. Colin can su
 
 - Each course and practice context has independent saved progress and notes. Switching context does not change the learner's overall goal or reset the other context.
 - Completion means the learning activity was done. It does not alter the communication web. Only conversation evidence changes that profile.
-- Knowledge checks are checked on the server; writing and reflection require nonempty, bounded responses. This validates participation, not the quality of someone's writing.
+- The path recommends an order without locking lessons. Knowledge checks are checked on the server; writing and reflection require nonempty, bounded responses. This validates participation, not the quality of someone's writing.
 - Speaking completion checks for a completed, usable attempt owned by that learner in that exact practice context. Unclear audio and pending/failed feedback do not count.
-- Reading, quizzes and draft saves do not inflate practice days. Speaking attempts already count through the existing mission flow. A real-world reflection counts once, even if resubmitted.
+- Reading, quizzes and draft saves do not inflate practice days. Speaking attempts already count through the existing mission flow. Each real-world reflection counts once, even if its save is retried. A new return reflection records another self-reported conversation.
 - This first course is free for the pilot, including all eight context-specific speaking practices and their retries. It does not consume the legacy free-mission allowance or unlock other Pro content. No billing products or prices change. Other courses can use `practice_access: existing_plan` to share the existing one-free-mission policy.
 - Drafts and progress are included in account export and removed by account deletion.
 
@@ -57,8 +67,12 @@ All routes require the learner's bearer token.
 | POST | `/v1/learning/courses/{course_id}/context` | Save `{context}` |
 | POST | `/v1/learning/courses/{course_id}/lessons/{lesson_id}/draft` | Save `{context, answers}` without completing |
 | POST | `/v1/learning/courses/{course_id}/lessons/{lesson_id}/complete` | Validate participation/evidence, advance once |
+| GET | `/v1/learning/courses/{course_id}/practice/{unit_id}?context=...&attempt_id=...` | Feedback-linked task, last reflection and next suggested return |
+| POST | `/v1/learning/courses/{course_id}/practice/{unit_id}` | Save a real conversation with an idempotent request ID; schedule the next invitation |
 
-`learning_enrollments` and `learning_progress` are new tables created by the normal database startup. Existing tables and content IDs are retained.
+`learning_enrollments`, `learning_progress` and `learning_practice_entries` are new tables created by the normal database startup. Existing tables and content IDs are retained.
+
+Practice submissions include `context`, `request_id`, optional `source_attempt_id`, and `answers` containing `tried` and `noticed`. Attempt ownership, course, context and unit must match. Entries are included in export and account deletion.
 
 ## Review checklist
 

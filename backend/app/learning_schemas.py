@@ -60,10 +60,26 @@ class LearningCourseSummary(APIModel):
     next_lesson_id: str | None
 
 
+class LearningPractice(APIModel):
+    course_id: str
+    context: str
+    unit_id: str
+    title: str
+    mission_id: str
+    source_attempt_id: str | None
+    focus: str
+    prompt: str
+    completed_conversations: int
+    due_at: str | None
+    is_due: bool
+    previous_reflection: dict[str, str] | None
+
+
 class LearningCourse(LearningCourseSummary):
     description: str
     progress_note: str
     units: list[LearningUnit]
+    return_practice: list[LearningPractice] = []
 
 
 class LearningCatalog(APIModel):
@@ -89,3 +105,8 @@ class LearningResult(APIModel):
     accepted: bool
     message: str
     course: LearningCourse
+
+
+class LearningPracticeSubmission(LearningSubmission):
+    request_id: str = Field(min_length=8, max_length=100)
+    source_attempt_id: str | None = Field(default=None, max_length=40)

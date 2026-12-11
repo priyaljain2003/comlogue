@@ -129,7 +129,7 @@ private struct LearningCoursePath: View {
                             .accessibilityAddTraits(context.id == course.selectedContext ? .isSelected : [])
                         }
                     }
-                    Text("Each practice option keeps its own progress.").font(.caption).foregroundStyle(Theme.inkSecondary)
+                    Text("Follow the suggested path or explore any lesson. Each practice option keeps its own progress.").font(.caption).foregroundStyle(Theme.inkSecondary)
                     ProgressView(value: course.completionFraction).tint(Theme.mint).padding(.top, 8)
                     Text("\(course.completedLessons) of \(course.totalLessons) steps complete")
                         .font(.footnote.weight(.semibold)).foregroundStyle(Theme.inkSecondary)
@@ -148,6 +148,14 @@ private struct LearningCoursePath: View {
                         Text("You have practiced a story, its delivery and the listening around it. Try another listener, or revisit a step in a few days.")
                             .font(.subheadline).foregroundStyle(Theme.inkSecondary)
                     }.card()
+                }
+                if !course.returnPractice.isEmpty {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Keep it going in real life").font(.titleRounded).foregroundStyle(Theme.ink)
+                        ForEach(course.returnPractice) { practice in
+                            LearningPracticeCard(practice: practice, onSaved: { await model.load(app) })
+                        }
+                    }
                 }
                 ForEach(Array(course.units.enumerated()), id: \.element.id) { index, unit in
                     VStack(alignment: .leading, spacing: 12) {
@@ -194,7 +202,7 @@ private struct LearningCoursePath: View {
         .multilineTextAlignment(.leading)
         .padding(.vertical, 10)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(lesson.title), \(lesson.isCompleted ? "completed" : lesson.isLocked ? "locked" : "next step")")
+        .accessibilityLabel("\(lesson.title), \(lesson.isCompleted ? "completed" : lesson.isLocked ? "locked" : lesson.id == course.nextLessonId ? "suggested next step" : "available")")
     }
 }
 

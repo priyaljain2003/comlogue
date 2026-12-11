@@ -90,6 +90,7 @@ struct LearningCourse: Codable, Sendable, Identifiable {
     let description: String
     let progressNote: String
     let units: [LearningUnit]
+    let returnPractice: [LearningPractice]
 
     var lessons: [LearningLesson] { units.flatMap(\.lessons) }
     var nextLesson: LearningLesson? { lessons.first { $0.id == nextLessonId } }
@@ -105,4 +106,27 @@ struct LearningResult: Codable, Sendable {
     let accepted: Bool
     let message: String
     let course: LearningCourse
+}
+
+struct LearningPractice: Codable, Sendable, Identifiable {
+    let courseId: String
+    let context: String
+    let unitId: String
+    let title: String
+    let missionId: String
+    let sourceAttemptId: String?
+    let focus: String
+    let prompt: String
+    let completedConversations: Int
+    let dueAt: Date?
+    let isDue: Bool
+    let previousReflection: [String: String]?
+    var id: String { "\(courseId).\(context).\(unitId)" }
+}
+
+struct LearningPracticeSubmission: Codable, Sendable {
+    let context: String
+    let answers: [String: String]
+    let requestId: String
+    let sourceAttemptId: String?
 }

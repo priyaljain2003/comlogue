@@ -693,3 +693,5 @@ The additional `/v1/learning/courses` endpoints serve named courses independentl
 See [Crafting Your Story](CRAFTING_YOUR_STORY.md#api) for routes, request bodies, progress rules and access.
 The catalog includes lesson content, context-specific drafts, next-step availability and practice mission IDs.
 
+
+Course feedback practice: `GET /v1/learning/courses/{course_id}/practice/{unit_id}` accepts `context` and optional `attempt_id`. `POST` to the same route saves `{context, request_id, source_attempt_id, answers: {tried, noticed}}`. It returns `LearningPractice` with the feedback focus, real-world task, previous reflection and next suggested return date. All lessons remain available; a pending return never locks learning. Reflections do not change assessed skill scores.

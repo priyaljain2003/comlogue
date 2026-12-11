@@ -142,6 +142,15 @@ UNITS = [
     ]},
 ]
 
+# Return tasks vary the listener and situation while retaining the skill from the feedback.
+for unit, prompt in zip(UNITS, [
+    "Introduce yourself to a different person, using one true detail. Apply your feedback focus, then ask about them. What did their response tell you?",
+    "Tell a different small story to a different listener. Apply your feedback focus, then ask what they understood or what needed context.",
+    "In a different conversation, choose one point before answering. Apply your feedback focus and notice whether the listener needed clarification.",
+    "Ask a genuine follow-up in a new conversation. Use what this person actually said and let their reply change what you say next.",
+], strict=True):
+    unit["return_prompt"] = prompt + " No recording is needed. Leave out names and private details."
+
 PRACTICE = {
     "networking": [
         ("A new acquaintance", "Hey, I don't think we've met. What brings you here?",

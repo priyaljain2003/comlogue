@@ -2,7 +2,7 @@
 from sqlalchemy import select
 
 from app.domain.content.story_course import COURSE_ID, COURSES
-from app.models import LearningEnrollment, LearningProgress, MissionAttempt
+from app.models import LearningEnrollment, LearningPracticeEntry, LearningProgress, MissionAttempt
 from tests.helpers import signup
 from tests.test_course_and_practice import _attempt
 
@@ -24,7 +24,7 @@ def test_catalog_discovery_and_backward_compatibility(client):
     assert len(legacy["modules"]) == 4 and legacy["track"]["id"] == "business"
     detail = client.get(BASE, headers=headers).json()
     assert detail["next_lesson_id"] == "find.notice"
-    assert detail["units"][0]["lessons"][1]["status"] == "locked"
+    assert detail["units"][0]["lessons"][1]["status"] == "available"
     assert "answer" not in detail["units"][0]["lessons"][0]
     assert "explanation" not in detail["units"][0]["lessons"][0]
     client.post("/v1/course/track", headers=headers, json={"track": "interviews"})
@@ -37,7 +37,8 @@ def test_catalog_discovery_and_backward_compatibility(client):
 def test_checks_drafts_and_contexts_are_persistent_and_isolated(client):
     headers = signup(client)
     other = signup(client)
-    assert submit(client, headers, "shape.notice", {"choice": "1"}).status_code == 409
+    # Exploration is available immediately; recommendations never become gates.
+    assert submit(client, other, "shape.notice", {"choice": "1"}).status_code == 200
     wrong = submit(client, headers, "find.notice", {"choice": "0"}).json()
     assert not wrong["accepted"] and wrong["course"]["completed_lessons"] == 0
     right = submit(client, headers, "find.notice", {"choice": "1"}).json()
@@ -59,7 +60,7 @@ def test_checks_drafts_and_contexts_are_persistent_and_isolated(client):
     exported = client.get("/v1/me/export", headers=headers).json()
     assert exported["learning"]["courses"][0]["context"] == "networking"
     assert any(row["answers"] == answers for row in exported["learning"]["lessons"])
-    assert client.get(BASE, headers=other).json()["completed_lessons"] == 0
+    assert client.get(BASE, headers=other).json()["completed_lessons"] == 1
     assert client.get(BASE, headers=other).json()["units"][0]["lessons"][1]["saved_answers"] == {}
     assert client.post(f"{BASE}/context", headers=headers, json={"context": "invalid"}).status_code == 422
     assert submit(client, headers, "missing").status_code == 404
@@ -111,6 +112,7 @@ def test_all_16_steps_speaking_feedback_and_retry_idempotence(client, audio_dir)
     with client.app.state.services.session_factory() as db:
         assert list(db.scalars(select(LearningProgress))) == []
         assert list(db.scalars(select(LearningEnrollment))) == []
+        assert list(db.scalars(select(LearningPracticeEntry))) == []
 
 
 def test_first_course_is_free_without_unlocking_other_paid_missions(client):
@@ -131,3 +133,66 @@ def test_first_course_is_free_without_unlocking_other_paid_missions(client):
                            json={"kind": "mission", "mission_id": other}).status_code == 402
     assert client.post("/v1/conversations", headers=headers,
                        json={"kind": "mission", "mission_id": mission}).status_code == 200
+
+
+def test_feedback_becomes_practice_and_a_nonblocking_return(client, audio_dir, monkeypatch):
+    from datetime import timedelta
+
+    from app.services import learning_practice
+    from app.timeutil import iso, utcnow
+
+    headers, other = signup(client), signup(client)
+    mission_id = f"{COURSE_ID}.networking.shape.practice"
+    attempt_id = _attempt(client, headers, audio_dir, mission_id, [
+        "Our club missed deadlines. When our venue canceled I gave each task an owner. We saved the event.",
+        "The change was assigning an owner. What helped your team?",
+    ])
+    with client.app.state.services.session_factory() as db:
+        row = db.get(MissionAttempt, attempt_id)
+        row.feedback = {**row.feedback, "one_change": "Explain why assigning owners changed the outcome."}
+        db.commit()
+    url = f"{BASE}/practice/shape"
+    query = {"context": "networking", "attempt_id": attempt_id}
+    result = client.get(url, headers=headers, params=query)
+    assert result.status_code == 200, result.text
+    practice = result.json()
+    assert practice["focus"] == "Explain why assigning owners changed the outcome."
+    assert practice["source_attempt_id"] == attempt_id
+    assert practice["due_at"] is None and not practice["is_due"]
+    assert client.get(url, headers=other, params=query).status_code == 404
+    assert client.get(url, headers=headers, params={**query, "context": "interviews"}).status_code == 404
+    before = client.get("/v1/profile", headers=headers).json()["dimensions"]
+    now = utcnow()
+    monkeypatch.setattr(learning_practice, "utcnow", lambda: now)
+    body = {"context": "networking", "request_id": "real-conversation-001", "source_attempt_id": attempt_id,
+            "answers": {"tried": "I explained the connection to a classmate.",
+                        "noticed": "They could explain why ownership changed the outcome."}}
+    saved = client.post(url, headers=headers, json=body).json()
+    assert saved["completed_conversations"] == 1
+    assert saved["due_at"] == iso(now + timedelta(days=3)) and not saved["is_due"]
+    assert saved["previous_reflection"]["focus"] == practice["focus"]
+    assert client.post(url, headers=headers, json=body).json()["completed_conversations"] == 1
+    assert client.post(url, headers=headers, json={**body, "answers": {**body["answers"], "noticed": "A different reflection."}}).status_code == 409
+    detail = client.get(BASE, headers=headers).json()
+    assert detail["completed_lessons"] == 1  # The real-life lesson, not all of the unit.
+    assert all(step["status"] != "locked" for unit in detail["units"] for step in unit["lessons"])
+    assert len(detail["return_practice"]) == 1
+    assert client.get(url, headers=headers, params={"context": "interviews"}).json()["completed_conversations"] == 0
+    assert client.get(url, headers=other, params={"context": "networking"}).json()["completed_conversations"] == 0
+    later = now + timedelta(days=4)
+    monkeypatch.setattr(learning_practice, "utcnow", lambda: later)
+    assert client.get(url, headers=headers, params=query).json()["is_due"]
+    returned = client.post(url, headers=headers, json={**body, "request_id": "real-conversation-002"}).json()
+    assert returned["completed_conversations"] == 2
+    assert returned["due_at"] == iso(later + timedelta(days=3)) and not returned["is_due"]
+    assert client.get("/v1/profile", headers=headers).json()["dimensions"] == before
+    assert len(client.get("/v1/me/export", headers=headers).json()["learning_practice"]) == 2
+    with client.app.state.services.session_factory() as db:
+        row = db.get(MissionAttempt, attempt_id)
+        row.feedback = {**row.feedback, "assessable": "no"}
+        db.commit()
+    assert client.get(url, headers=headers, params=query).status_code == 409
+    assert client.post(url, headers=headers, json={**body, "request_id": "real-conversation-003"}).status_code == 409
+    assert client.delete("/v1/me", headers=headers).status_code == 204
+    with client.app.state.services.session_factory() as db:
+        assert list(db.scalars(select(LearningPracticeEntry))) == []
