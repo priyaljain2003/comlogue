@@ -687,3 +687,9 @@ UpcomingEvent += { reflection: Reflection? }   // null until the user reflects
 `uvicorn app.main:app --host 0.0.0.0 --port 8000` from `backend/` (the app is created lazily from environment
 settings; `create_app(settings)` is the factory used by tests). See `backend/README.md`.
 
+# Learning catalog
+
+The additional `/v1/learning/courses` endpoints serve named courses independently of the legacy goal-track plan.
+See [Crafting Your Story](CRAFTING_YOUR_STORY.md#api) for routes, request bodies, progress rules and access.
+The catalog includes lesson content, context-specific drafts, next-step availability and practice mission IDs.
+

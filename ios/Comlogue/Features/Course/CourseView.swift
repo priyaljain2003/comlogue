@@ -12,6 +12,8 @@ struct CourseView: View {
             ScrollView {
                 if let course = app.course {
                     VStack(alignment: .leading, spacing: 24) {
+                        LearningCatalogSection()
+                        Text("Your goal-based practice").font(.title3Rounded).foregroundStyle(Theme.ink)
                         header(course)
                         if let error { InlineErrorBanner(message: error) { self.error = nil } }
                         let focus = course.modules.first(where: { $0.id == course.focusModuleId }) ?? course.modules.first
@@ -47,7 +49,7 @@ struct CourseView: View {
                 }
             }
             .screenBackground()
-            .navigationTitle("Course")
+            .navigationTitle("Courses")
             .navigationBarTitleDisplayMode(.inline)
             .refreshable { await app.refreshCourse() }
             .navigationDestination(for: MissionSummary.self) { mission in

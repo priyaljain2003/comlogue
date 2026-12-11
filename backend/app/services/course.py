@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from ..ai.types import AttemptRequest, ReflectionRequest
 from ..core import AppServices
 from ..domain.activities import ACTIVITIES, GAP_ACTIVITY, GAP_TITLES
+from ..domain.content.story_course import practice_course
 from ..domain.course import (
     MISSIONS,
     MODULES,
@@ -98,6 +99,11 @@ def _ordered_modules(track_id: str, estimates: dict) -> list[ModuleDef]:
 def mission_status(user: User, mission: MissionDef, completed: dict, free_id: str, pro: bool) -> tuple[str, str | None]:
     if mission.id in completed:
         return "completed", None
+    catalog_course = practice_course(mission.id)
+    if catalog_course and (catalog_course["practice_access"] == "free" or
+                           (user.free_mission_id is None and mission.id.endswith(
+                               f".{catalog_course['units'][0]['id']}.practice"))):
+        return "available", None
     if not pro and mission.id != free_id:
         return "locked", "subscribe"
     return "available", None
@@ -189,7 +195,7 @@ def set_track(user: User, track_id: str) -> None:
 
 def set_focus(user: User, module_id: str) -> None:
     module = MODULES.get(module_id)
-    if module is None:
+    if module is None or module not in MODULES_BY_TRACK[module.track_id]:
         raise not_found("Module")
     user.course_track = module.track_id
     user.course_focus_module_id = module_id
@@ -209,8 +215,11 @@ def ensure_unlocked(db: Session, user: User, mission: MissionDef) -> None:
     """Free users get exactly one practice mission; starting it locks in the choice."""
     if users.is_pro(user):
         return
+    catalog_course = practice_course(mission.id)
+    if catalog_course and catalog_course["practice_access"] == "free":
+        return
     course = build_course_free_id(db, user)
-    if mission.id != course:
+    if mission_status(user, mission, {}, course, False)[0] == "locked":
         raise subscription_required("This mission is part of Comlogue Pro. Your free practice mission is waiting.")
     if user.free_mission_id is None:
         user.free_mission_id = mission.id

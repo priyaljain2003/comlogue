@@ -1,0 +1,468 @@
+{
+  "id": "crafting_your_story",
+  "title": "Crafting Your Story",
+  "subtitle": "Tell a story that opens a conversation.",
+  "symbol": "sparkles",
+  "contexts": [
+    {
+      "id": "networking",
+      "title": "Networking"
+    },
+    {
+      "id": "interviews",
+      "title": "Interview prep"
+    }
+  ],
+  "selected_context": "networking",
+  "recommended": false,
+  "recommendation": "For networking and interview prep · Free",
+  "completed_lessons": 0,
+  "total_lessons": 16,
+  "next_lesson_id": "find.notice",
+  "description": "Turn an everyday experience into a clear story, practice it with a listener, and take it into everyday conversations. Four units, at your own pace. Free introductory course.",
+  "progress_note": "Steps completed, not a communication score. Your communication profile changes only with conversation evidence.",
+  "units": [
+    {
+      "id": "find",
+      "title": "Find your story",
+      "subtitle": "Give someone a reason to ask another question.",
+      "dimension": "clarity",
+      "lessons": [
+        {
+          "id": "find.notice",
+          "title": "Give them something to remember",
+          "kind": "check",
+          "minutes": 2,
+          "teaching": "A list of titles tells someone where you have been. A small, specific moment helps them understand what matters to you. Choose one true detail that invites curiosity. You do not need a dramatic life story.",
+          "question": "Which introduction gives a new acquaintance a useful opening for a follow-up?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "I am passionate, driven and a great team player."
+            },
+            {
+              "id": "1",
+              "text": "I work in operations. I got interested in it when I helped a neighborhood cafe fix its morning queue."
+            },
+            {
+              "id": "2",
+              "text": "Let me take you through every position I have held."
+            }
+          ],
+          "fields": [],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "available",
+          "saved_answers": {}
+        },
+        {
+          "id": "find.build",
+          "title": "Pick one small moment",
+          "kind": "write",
+          "minutes": 3,
+          "teaching": "Start with an ordinary question: Where did you grow up? What do you do? How did you meet someone? Choose a moment you are comfortable sharing and one thing you want the listener to understand.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "moment",
+              "label": "The moment",
+              "hint": "A real experience, small enough to describe in a few sentences."
+            },
+            {
+              "id": "meaning",
+              "label": "What it says about you",
+              "hint": "Curiosity, persistence, care, or another quality, backed by the moment."
+            },
+            {
+              "id": "opening",
+              "label": "Your opening line",
+              "hint": "Introduce the moment in plain language."
+            }
+          ],
+          "example": "I started fixing bikes because mine kept breaking on the way to class. Now I help at a community repair day.",
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "find.say",
+          "title": "Your first 30 seconds",
+          "kind": "speak",
+          "minutes": 3,
+          "teaching": "Use your opening and one specific detail. Aim for about 30 seconds, then leave space for a response. The timer is a guide. Speak naturally rather than memorizing the example.",
+          "question": null,
+          "choices": [],
+          "fields": [],
+          "example": null,
+          "mission_id": "crafting_your_story.networking.find.practice",
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "find.try",
+          "title": "Start one small conversation",
+          "kind": "real_life",
+          "minutes": 2,
+          "teaching": "Arrive ten minutes early to a class, meeting or shared activity. Introduce yourself to one person with one specific detail, then ask about them. A chat with someone you already know also counts. Reflection takes about two minutes; do the conversation in your own time. No recording is needed. Leave out other people's names and private details.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "tried",
+              "label": "What did you try?",
+              "hint": "Describe the moment and your action."
+            },
+            {
+              "id": "noticed",
+              "label": "What did you notice?",
+              "hint": "What did they say or do? What will you try next?"
+            }
+          ],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "title": "Shape the story",
+      "subtitle": "Make each event lead to the next.",
+      "dimension": "storytelling",
+      "lessons": [
+        {
+          "id": "shape.notice",
+          "title": "Five beats, one clear change",
+          "kind": "check",
+          "minutes": 2,
+          "teaching": "Try five beats: before (the usual situation), disruption (what changed), actions (what you did because of it), turning point (the decisive moment), and after (what is different now). Focus on the corners: what changed, what resolved it, and what followed. This is a scaffold, not a formula for every answer.",
+          "question": "Which sentence connects an event to an action, rather than simply listing what happened next?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Then we held a meeting. Then I made a slide."
+            },
+            {
+              "id": "1",
+              "text": "Because nobody knew who owned the task, I made a shared checklist with one owner for each step."
+            },
+            {
+              "id": "2",
+              "text": "It was a very important and exciting project."
+            }
+          ],
+          "fields": [],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "shape.build",
+          "title": "Build your five beats",
+          "kind": "write",
+          "minutes": 3,
+          "teaching": "Use the moment you chose earlier. Write one sentence per beat. Keep the detail that explains the change. An unresolved story can end with what you learned or what you will try next.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "before",
+              "label": "Before",
+              "hint": "Every day / At first..."
+            },
+            {
+              "id": "disruption",
+              "label": "Disruption",
+              "hint": "Then one day..."
+            },
+            {
+              "id": "actions",
+              "label": "Actions",
+              "hint": "Because of that, I..."
+            },
+            {
+              "id": "turning",
+              "label": "Turning point",
+              "hint": "Until finally..."
+            },
+            {
+              "id": "after",
+              "label": "After",
+              "hint": "From then on / What I learned..."
+            }
+          ],
+          "example": "Our club kept missing deadlines. When a venue canceled, we had two days to rebuild the event. I split the work into small jobs and asked each person what they could own. By the next evening, every job had an owner. We now agree on owners before setting a date.",
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "shape.say",
+          "title": "Tell the story out loud",
+          "kind": "speak",
+          "minutes": 3,
+          "teaching": "Tell your story in about 60 to 90 seconds. Make the disruption, your response, and what changed easy to follow. Respond to the listener's question rather than restarting the entire story.",
+          "question": null,
+          "choices": [],
+          "fields": [],
+          "example": null,
+          "mission_id": "crafting_your_story.networking.shape.practice",
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "shape.try",
+          "title": "Tell it to a real listener",
+          "kind": "real_life",
+          "minutes": 2,
+          "teaching": "Share a short story when it fits naturally. Afterwards, ask what stood out or what was unclear. Notice where you added context or had to explain a connection. You can ask a friend to practice with you. Reflection takes about two minutes; do the conversation in your own time. No recording is needed. Leave out other people's names and private details.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "tried",
+              "label": "What did you try?",
+              "hint": "Describe the moment and your action."
+            },
+            {
+              "id": "noticed",
+              "label": "What did you notice?",
+              "hint": "What did they say or do? What will you try next?"
+            }
+          ],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "title": "Make it land",
+      "subtitle": "Focus on the message you want to give.",
+      "dimension": "concision",
+      "lessons": [
+        {
+          "id": "land.notice",
+          "title": "Pause, then choose your point",
+          "kind": "check",
+          "minutes": 2,
+          "teaching": "Before answering, try a comfortable breath and a brief pause. Decide what you want the listener to understand. Give that message your attention instead of monitoring how you look. A pause is an experiment you can notice, not a required duration or a test of confidence.",
+          "question": "Someone asks an unexpected question. Which response gives you room to be deliberate?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "Start immediately and work out the point while talking."
+            },
+            {
+              "id": "1",
+              "text": "Pause briefly, choose one relevant point, and give an example."
+            },
+            {
+              "id": "2",
+              "text": "Speak faster so you can include every detail."
+            }
+          ],
+          "fields": [],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "land.build",
+          "title": "Choose what stays",
+          "kind": "write",
+          "minutes": 3,
+          "teaching": "Return to your story. Keep the details needed to understand the change and remove a detour. Choose a natural place to pause. A shorter story is useful only if the meaning still comes through.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "point",
+              "label": "The one thing to remember",
+              "hint": "What should this listener take away?"
+            },
+            {
+              "id": "cut",
+              "label": "One detail you can leave out",
+              "hint": "A detail that does not explain the situation, action or result."
+            },
+            {
+              "id": "pause",
+              "label": "Where you will pause",
+              "hint": "For example, before the turning point or before answering a follow-up."
+            }
+          ],
+          "example": "",
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "land.say",
+          "title": "Retell it with intention",
+          "kind": "speak",
+          "minutes": 3,
+          "teaching": "Try the same story again with one detour removed. Take your planned pause and give the ending room to land. Feedback focuses on the clarity of the takeaway, not on inferring confidence or measuring your breathing.",
+          "question": null,
+          "choices": [],
+          "fields": [],
+          "example": null,
+          "mission_id": "crafting_your_story.networking.land.practice",
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "land.try",
+          "title": "Take a breath before answering",
+          "kind": "real_life",
+          "minutes": 2,
+          "teaching": "In your next conversation, try one comfortable breath before an answer and lead with your point. Notice what happened. Repeat it in another conversation if it was useful. Reflection takes about two minutes; do the conversation in your own time. No recording is needed. Leave out other people's names and private details.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "tried",
+              "label": "What did you try?",
+              "hint": "Describe the moment and your action."
+            },
+            {
+              "id": "noticed",
+              "label": "What did you notice?",
+              "hint": "What did they say or do? What will you try next?"
+            }
+          ],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        }
+      ]
+    },
+    {
+      "id": "connect",
+      "title": "Make it a conversation",
+      "subtitle": "Be interested, then make your story relevant.",
+      "dimension": "listening",
+      "lessons": [
+        {
+          "id": "connect.notice",
+          "title": "Listen for the next question",
+          "kind": "check",
+          "minutes": 2,
+          "teaching": "Listen to understand, instead of lining up your response. Pick up something the other person actually said, ask a relevant follow-up, and let their answer guide what you share. Relevance means choosing a truthful example that addresses their interest, not saying whatever will impress them.",
+          "question": "Someone says, 'I changed teams because I wanted more hands-on work.' What follows their lead?",
+          "choices": [
+            {
+              "id": "0",
+              "text": "I changed teams too. Here is my whole story."
+            },
+            {
+              "id": "1",
+              "text": "What kind of hands-on work were you hoping to do?"
+            },
+            {
+              "id": "2",
+              "text": "Nice. What is your five-year plan?"
+            }
+          ],
+          "fields": [],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "connect.build",
+          "title": "Same story, different listener",
+          "kind": "write",
+          "minutes": 3,
+          "teaching": "Imagine the listener's question first. Choose the part of your story that speaks to it. A coffee chat may need a brief opening and a question; an interviewer may need your specific action and result.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "need",
+              "label": "What is this listener asking about?",
+              "hint": "Use their actual words or a realistic question."
+            },
+            {
+              "id": "detail",
+              "label": "Which part of your story helps?",
+              "hint": "One relevant, truthful detail."
+            },
+            {
+              "id": "question",
+              "label": "Your follow-up question",
+              "hint": "Something that builds on what they shared."
+            }
+          ],
+          "example": "",
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "connect.say",
+          "title": "Follow the person, not a script",
+          "kind": "speak",
+          "minutes": 3,
+          "teaching": "Listen to the opening. Ask a connected question or acknowledge the need before sharing a relevant piece of your story. Adapt after the reply. You do not have to fit every story beat into every turn.",
+          "question": null,
+          "choices": [],
+          "fields": [],
+          "example": null,
+          "mission_id": "crafting_your_story.networking.connect.practice",
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        },
+        {
+          "id": "connect.try",
+          "title": "Be an archaeologist",
+          "kind": "real_life",
+          "minutes": 2,
+          "teaching": "In one conversation this week, uncover a detail with a genuine follow-up instead of preparing your next answer. If it feels useful, try this with up to five people over the week. Write down one thing you learned and one habit to keep. Revisit your story in a few days and try a different listener. Reflection takes about two minutes; do the conversation in your own time. No recording is needed. Leave out other people's names and private details.",
+          "question": null,
+          "choices": [],
+          "fields": [
+            {
+              "id": "tried",
+              "label": "What did you try?",
+              "hint": "Describe the moment and your action."
+            },
+            {
+              "id": "noticed",
+              "label": "What did you notice?",
+              "hint": "What did they say or do? What will you try next?"
+            }
+          ],
+          "example": null,
+          "mission_id": null,
+          "practice_locked": false,
+          "status": "locked",
+          "saved_answers": {}
+        }
+      ]
+    }
+  ]
+}

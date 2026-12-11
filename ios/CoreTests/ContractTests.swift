@@ -4,6 +4,23 @@ import XCTest
 /// Decodes real responses captured from the backend (`backend/scripts/export_contract_fixtures.py`)
 /// with the app's own models. If the backend and the app drift apart, these tests fail.
 final class ContractTests: XCTestCase {
+    func testLearningCatalogAndCourseContracts() throws {
+        let catalog = try decode(LearningCatalog.self, "learning_catalog.json")
+        XCTAssertEqual(catalog.courses.first?.id, "crafting_your_story")
+        let course = try decode(LearningCourse.self, "learning_course.json")
+        XCTAssertEqual(course.units.count, 4)
+        XCTAssertEqual(course.lessons.count, 16)
+        XCTAssertEqual(course.nextLesson?.id, "find.notice")
+        XCTAssertEqual(course.completionFraction, 0)
+        XCTAssertFalse(course.lessons.first?.choices.isEmpty ?? true)
+        XCTAssertTrue(course.lessons[1].isLocked)
+        XCTAssertNotNil(course.lessons[2].missionId)
+        let result = try decode(LearningResult.self, "learning_result.json")
+        XCTAssertTrue(result.accepted)
+        XCTAssertEqual(result.course.completedLessons, 1)
+        XCTAssertEqual(result.course.nextLesson?.id, "find.build")
+    }
+
     private static let fixturesDirectory: URL = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent()   // CoreTests
         .deletingLastPathComponent()   // ios

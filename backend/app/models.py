@@ -213,6 +213,27 @@ class MissionProgress(Base):
     completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class LearningEnrollment(Base):
+    __tablename__ = "learning_enrollments"
+    __table_args__ = (UniqueConstraint("user_id", "course_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(40), index=True)
+    course_id: Mapped[str] = mapped_column(String(80))
+    context: Mapped[str] = mapped_column(String(40))
+
+
+class LearningProgress(Base):
+    __tablename__ = "learning_progress"
+    __table_args__ = (UniqueConstraint("user_id", "course_id", "context", "lesson_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(40), index=True)
+    course_id: Mapped[str] = mapped_column(String(80))
+    context: Mapped[str] = mapped_column(String(40))
+    lesson_id: Mapped[str] = mapped_column(String(80))
+    answers: Mapped[dict[str, str]] = mapped_column(JSON, default=dict)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
 class MissionAttempt(Base):
     __tablename__ = "mission_attempts"
 

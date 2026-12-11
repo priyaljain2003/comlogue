@@ -69,6 +69,11 @@ def main() -> None:
             "timezone": "America/Los_Angeles", "locale": "en-US", "app_version": "2.0"}))
         save("me.json", client.get("/v1/me", headers=headers))
         save("meta.json", client.get("/v1/meta", headers=headers))
+        save("learning_catalog.json", client.get("/v1/learning/courses", headers=headers))
+        save("learning_course.json", client.get("/v1/learning/courses/crafting_your_story", headers=headers))
+        save("learning_result.json", client.post(
+            "/v1/learning/courses/crafting_your_story/lessons/find.notice/complete", headers=headers,
+            json={"context": "networking", "answers": {"choice": "1"}}))
         save("recording_rules.json", client.get("/v1/meta/recording-rules", params={"region": "US-CA"},
                                                 headers=headers))
         save("voice_reference_result.json",

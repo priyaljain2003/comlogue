@@ -104,6 +104,16 @@ extension APIClient {
 
     // MARK: Profile & course
 
+    func learningCatalog() async throws -> LearningCatalog { try await get("/v1/learning/courses") }
+    func learningCourse(_ id: String) async throws -> LearningCourse { try await get("/v1/learning/courses/\(id)") }
+    func changeLearningContext(_ id: String, context: String) async throws -> LearningCourse {
+        try await post("/v1/learning/courses/\(id)/context", body: LearningContextRequest(context: context))
+    }
+    func submitLearningLesson(courseId: String, lessonId: String, body: LearningSubmission, draft: Bool = false) async throws -> LearningResult {
+        let action = draft ? "draft" : "complete"
+        return try await post("/v1/learning/courses/\(courseId)/lessons/\(lessonId)/\(action)", body: body)
+    }
+
     func profile() async throws -> Profile { try await get("/v1/profile") }
     func course() async throws -> Course { try await get("/v1/course") }
     func changeTrack(_ track: TrackId) async throws -> Course { try await post("/v1/course/track", body: TrackChangeRequest(track: track)) }

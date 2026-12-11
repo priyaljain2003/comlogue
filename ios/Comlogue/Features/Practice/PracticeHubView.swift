@@ -25,6 +25,7 @@ struct PracticeHubView: View {
                             .foregroundStyle(Theme.inkSecondary)
                     }
                     .padding(.bottom, 12)
+                    LearningCatalogSection()
                     ForEach(routes, id: \.self) { route in
                         NavigationLink(value: route) { row(for: route) }
                             .buttonStyle(.pressableCard)
