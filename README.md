@@ -1,5 +1,13 @@
 # Comlogue
 
+## First learning course: Crafting Your Story
+
+Open **Courses** or **Practice** to find a 16-step course with Networking and Interview prep options: short lessons,
+knowledge checks, a five-beat story builder, voice-coach practice and real-world tasks. Progress and drafts are saved
+per practice option. Course completion is separate from the communication profile.
+
+[Course design and API](docs/CRAFTING_YOUR_STORY.md) · [Interactive screen preview](docs/previews/crafting-your-story.html)
+
 **An AI communication coach.** Talk with an AI partner, upload real conversations, or record one. Comlogue
 checks the audio, makes sure it's assessing *your* voice, and gives feedback on seven communication skills
 only where there's real evidence. Then it coaches you one small change at a time, with a 1-minute speaking practice

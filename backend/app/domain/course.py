@@ -1178,3 +1178,9 @@ def suggest_track(contexts_ranked: list[str], ease_targets: list[str]) -> str:
         if context in CONTEXT_TO_TRACK:
             return CONTEXT_TO_TRACK[context]
     return "business"
+
+
+# Catalog practice uses the existing mission engine, but never enters/reorders the legacy goal tracks.
+from .content.story_course import register_practice as _register_practice  # noqa: E402
+
+_register_practice(MODULES, MISSIONS, ModuleDef, MissionDef, PartnerDef)

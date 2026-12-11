@@ -12,7 +12,7 @@ struct AttemptFeedbackView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                AttemptFeedbackContent(attempt: attempt, color: Theme.color(for: mission.dimension))
+                AttemptFeedbackContent(attempt: attempt, color: Theme.color(for: mission.dimension), missionId: mission.id)
                     .padding(Theme.gutter)
             }
             .screenBackground()
@@ -38,6 +38,7 @@ struct AttemptFeedbackContent: View {
     @Environment(AppModel.self) private var app
     let attempt: MissionAttempt
     let color: Color
+    var missionId: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
@@ -65,6 +66,9 @@ struct AttemptFeedbackContent: View {
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(Theme.aurora, in: RoundedRectangle(cornerRadius: Theme.radius, style: .continuous))
+                    }
+                    if let missionId {
+                        LearningFeedbackPractice(missionId: missionId, attemptId: attempt.id, showFocus: feedback.oneChange == nil)
                     }
                     if !feedback.whatWorked.isEmpty {
                         VStack(alignment: .leading, spacing: 12) {

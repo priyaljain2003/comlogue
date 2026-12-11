@@ -20,6 +20,9 @@ from ..models import (
     DailyAttempt,
     Device,
     FeedbackReport,
+    LearningEnrollment,
+    LearningPracticeEntry,
+    LearningProgress,
     Milestone,
     MissionAttempt,
     MissionProgress,
@@ -152,6 +155,17 @@ def build(svc: AppServices, db: Session, user: User) -> dict[str, Any]:
                                                 .order_by(Reflection.created_at))],
         },
         "daily_reps": list(reps.values()),
+        "learning": {
+            "courses": [{"course_id": e.course_id, "context": e.context}
+                        for e in db.scalars(select(LearningEnrollment).where(LearningEnrollment.user_id == uid))],
+            "lessons": [{"course_id": p.course_id, "context": p.context, "lesson_id": p.lesson_id,
+                         "answers": p.answers, "completed_at": iso(p.completed_at)}
+                        for p in db.scalars(select(LearningProgress).where(LearningProgress.user_id == uid))],
+        },
+        "learning_practice": [{"course_id": p.course_id, "context": p.context, "unit_id": p.unit_id,
+                               "source_attempt_id": p.source_attempt_id, "focus": p.focus, "answers": p.answers,
+                               "created_at": iso(p.created_at)} for p in db.scalars(
+                                   select(LearningPracticeEntry).where(LearningPracticeEntry.user_id == uid))],
         "spar_and_group_sessions": sessions,
         "events": [events.to_out(e).model_dump(mode="json")
                    for e in db.scalars(select(UpcomingEvent).where(UpcomingEvent.user_id == uid)

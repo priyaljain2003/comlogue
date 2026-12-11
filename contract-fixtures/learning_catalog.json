@@ -1,0 +1,26 @@
+{
+  "courses": [
+    {
+      "id": "crafting_your_story",
+      "title": "Crafting Your Story",
+      "subtitle": "Tell a story that opens a conversation.",
+      "symbol": "sparkles",
+      "contexts": [
+        {
+          "id": "networking",
+          "title": "Networking"
+        },
+        {
+          "id": "interviews",
+          "title": "Interview prep"
+        }
+      ],
+      "selected_context": "networking",
+      "recommended": false,
+      "recommendation": "For networking and interview prep · Free",
+      "completed_lessons": 0,
+      "total_lessons": 16,
+      "next_lesson_id": "find.notice"
+    }
+  ]
+}

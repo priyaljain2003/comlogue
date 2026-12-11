@@ -15,6 +15,9 @@ from ..models import (
     Device,
     DimensionEstimate,
     FeedbackReport,
+    LearningEnrollment,
+    LearningPracticeEntry,
+    LearningProgress,
     Media,
     Milestone,
     MissionAttempt,
@@ -39,7 +42,8 @@ def delete_account(svc: AppServices, db: Session, user: User) -> None:
         db.execute(delete(Turn).where(Turn.conversation_id.in_(conversation_ids)))
     for model in (Conversation, Assessment, Recording, DimensionEstimate, MissionAttempt, MissionProgress, Reflection,
                   SparReport, UpcomingEvent, Milestone, ActivityLog, WeeklyReviewCache, VoiceReference,
-                  FeedbackReport, Device, Notification, DailyAssignment, DailyAttempt, MissionOpen):
+                  FeedbackReport, Device, Notification, DailyAssignment, DailyAttempt, MissionOpen,
+                  LearningEnrollment, LearningProgress, LearningPracticeEntry):
         db.execute(delete(model).where(model.user_id == user_id))
     db.execute(delete(Media).where(Media.user_id == user_id))
     db.delete(user)

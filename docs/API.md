@@ -687,3 +687,11 @@ UpcomingEvent += { reflection: Reflection? }   // null until the user reflects
 `uvicorn app.main:app --host 0.0.0.0 --port 8000` from `backend/` (the app is created lazily from environment
 settings; `create_app(settings)` is the factory used by tests). See `backend/README.md`.
 
+# Learning catalog
+
+The additional `/v1/learning/courses` endpoints serve named courses independently of the legacy goal-track plan.
+See [Crafting Your Story](CRAFTING_YOUR_STORY.md#api) for routes, request bodies, progress rules and access.
+The catalog includes lesson content, context-specific drafts, next-step availability and practice mission IDs.
+
+
+Course feedback practice: `GET /v1/learning/courses/{course_id}/practice/{unit_id}` accepts `context` and optional `attempt_id`. `POST` to the same route saves `{context, request_id, source_attempt_id, answers: {tried, noticed}}`. It returns `LearningPractice` with the feedback focus, real-world task, previous reflection and next suggested return date. All lessons remain available; a pending return never locks learning. Reflections do not change assessed skill scores.

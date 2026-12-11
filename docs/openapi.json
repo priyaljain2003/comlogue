@@ -2247,6 +2247,378 @@
           }
         }
       }
+    },
+    "/v1/learning/courses": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Catalog",
+        "operationId": "catalog_v1_learning_courses_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningCatalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/courses/{course_id}": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Detail",
+        "operationId": "detail_v1_learning_courses__course_id__get",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningCourse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/courses/{course_id}/context": {
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Context",
+        "operationId": "context_v1_learning_courses__course_id__context_post",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningContextRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningCourse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/courses/{course_id}/lessons/{lesson_id}/complete": {
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Complete",
+        "operationId": "complete_v1_learning_courses__course_id__lessons__lesson_id__complete_post",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "lesson_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Lesson Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/courses/{course_id}/lessons/{lesson_id}/draft": {
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Draft",
+        "operationId": "draft_v1_learning_courses__course_id__lessons__lesson_id__draft_post",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "lesson_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Lesson Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/learning/courses/{course_id}/practice/{unit_id}": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Practice",
+        "operationId": "practice_v1_learning_courses__course_id__practice__unit_id__get",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          },
+          {
+            "name": "context",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Context"
+            }
+          },
+          {
+            "name": "attempt_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Attempt Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningPractice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Record Practice",
+        "operationId": "record_practice_v1_learning_courses__course_id__practice__unit_id__post",
+        "parameters": [
+          {
+            "name": "course_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Course Id"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LearningPracticeSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningPractice"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4867,6 +5239,594 @@
           "severity"
         ],
         "title": "Issue"
+      },
+      "LearningCatalog": {
+        "properties": {
+          "courses": {
+            "items": {
+              "$ref": "#/components/schemas/LearningCourseSummary"
+            },
+            "type": "array",
+            "title": "Courses"
+          }
+        },
+        "type": "object",
+        "required": [
+          "courses"
+        ],
+        "title": "LearningCatalog"
+      },
+      "LearningChoice": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "title": "LearningChoice"
+      },
+      "LearningContext": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "LearningContext"
+      },
+      "LearningContextRequest": {
+        "properties": {
+          "context": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context"
+        ],
+        "title": "LearningContextRequest"
+      },
+      "LearningCourse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "contexts": {
+            "items": {
+              "$ref": "#/components/schemas/LearningContext"
+            },
+            "type": "array",
+            "title": "Contexts"
+          },
+          "selected_context": {
+            "type": "string",
+            "title": "Selected Context"
+          },
+          "recommended": {
+            "type": "boolean",
+            "title": "Recommended"
+          },
+          "recommendation": {
+            "type": "string",
+            "title": "Recommendation"
+          },
+          "completed_lessons": {
+            "type": "integer",
+            "title": "Completed Lessons"
+          },
+          "total_lessons": {
+            "type": "integer",
+            "title": "Total Lessons"
+          },
+          "next_lesson_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Lesson Id"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "progress_note": {
+            "type": "string",
+            "title": "Progress Note"
+          },
+          "units": {
+            "items": {
+              "$ref": "#/components/schemas/LearningUnit"
+            },
+            "type": "array",
+            "title": "Units"
+          },
+          "return_practice": {
+            "items": {
+              "$ref": "#/components/schemas/LearningPractice"
+            },
+            "type": "array",
+            "title": "Return Practice",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "symbol",
+          "contexts",
+          "selected_context",
+          "recommended",
+          "recommendation",
+          "completed_lessons",
+          "total_lessons",
+          "next_lesson_id",
+          "description",
+          "progress_note",
+          "units"
+        ],
+        "title": "LearningCourse"
+      },
+      "LearningCourseSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "contexts": {
+            "items": {
+              "$ref": "#/components/schemas/LearningContext"
+            },
+            "type": "array",
+            "title": "Contexts"
+          },
+          "selected_context": {
+            "type": "string",
+            "title": "Selected Context"
+          },
+          "recommended": {
+            "type": "boolean",
+            "title": "Recommended"
+          },
+          "recommendation": {
+            "type": "string",
+            "title": "Recommendation"
+          },
+          "completed_lessons": {
+            "type": "integer",
+            "title": "Completed Lessons"
+          },
+          "total_lessons": {
+            "type": "integer",
+            "title": "Total Lessons"
+          },
+          "next_lesson_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Lesson Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "symbol",
+          "contexts",
+          "selected_context",
+          "recommended",
+          "recommendation",
+          "completed_lessons",
+          "total_lessons",
+          "next_lesson_id"
+        ],
+        "title": "LearningCourseSummary"
+      },
+      "LearningField": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "hint"
+        ],
+        "title": "LearningField"
+      },
+      "LearningLesson": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "check",
+              "write",
+              "speak",
+              "real_life"
+            ],
+            "title": "Kind"
+          },
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          },
+          "teaching": {
+            "type": "string",
+            "title": "Teaching"
+          },
+          "question": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Question"
+          },
+          "choices": {
+            "items": {
+              "$ref": "#/components/schemas/LearningChoice"
+            },
+            "type": "array",
+            "title": "Choices",
+            "default": []
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/LearningField"
+            },
+            "type": "array",
+            "title": "Fields",
+            "default": []
+          },
+          "example": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Example"
+          },
+          "mission_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mission Id"
+          },
+          "practice_locked": {
+            "type": "boolean",
+            "title": "Practice Locked",
+            "default": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "completed",
+              "locked"
+            ],
+            "title": "Status"
+          },
+          "saved_answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Saved Answers",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "kind",
+          "minutes",
+          "teaching",
+          "status"
+        ],
+        "title": "LearningLesson"
+      },
+      "LearningPractice": {
+        "properties": {
+          "course_id": {
+            "type": "string",
+            "title": "Course Id"
+          },
+          "context": {
+            "type": "string",
+            "title": "Context"
+          },
+          "unit_id": {
+            "type": "string",
+            "title": "Unit Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "mission_id": {
+            "type": "string",
+            "title": "Mission Id"
+          },
+          "source_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attempt Id"
+          },
+          "focus": {
+            "type": "string",
+            "title": "Focus"
+          },
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "completed_conversations": {
+            "type": "integer",
+            "title": "Completed Conversations"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Due At"
+          },
+          "is_due": {
+            "type": "boolean",
+            "title": "Is Due"
+          },
+          "previous_reflection": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Reflection"
+          }
+        },
+        "type": "object",
+        "required": [
+          "course_id",
+          "context",
+          "unit_id",
+          "title",
+          "mission_id",
+          "source_attempt_id",
+          "focus",
+          "prompt",
+          "completed_conversations",
+          "due_at",
+          "is_due",
+          "previous_reflection"
+        ],
+        "title": "LearningPractice"
+      },
+      "LearningPracticeSubmission": {
+        "properties": {
+          "context": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Context"
+          },
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Answers"
+          },
+          "request_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 8,
+            "title": "Request Id"
+          },
+          "source_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Attempt Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context",
+          "request_id"
+        ],
+        "title": "LearningPracticeSubmission"
+      },
+      "LearningResult": {
+        "properties": {
+          "accepted": {
+            "type": "boolean",
+            "title": "Accepted"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "course": {
+            "$ref": "#/components/schemas/LearningCourse"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accepted",
+          "message",
+          "course"
+        ],
+        "title": "LearningResult"
+      },
+      "LearningSubmission": {
+        "properties": {
+          "context": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Context"
+          },
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 8,
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "context"
+        ],
+        "title": "LearningSubmission"
+      },
+      "LearningUnit": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle"
+          },
+          "dimension": {
+            "type": "string",
+            "title": "Dimension"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LearningLesson"
+            },
+            "type": "array",
+            "title": "Lessons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "dimension",
+          "lessons"
+        ],
+        "title": "LearningUnit"
       },
       "Limits": {
         "properties": {
@@ -8914,6 +9874,10 @@
             "type": "integer",
             "title": "Sessions"
           },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
           "missions_completed": {
             "type": "integer",
             "title": "Missions Completed"
@@ -8946,6 +9910,7 @@
         "type": "object",
         "required": [
           "sessions",
+          "days",
           "missions_completed",
           "attempts",
           "retries",

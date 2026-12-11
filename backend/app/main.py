@@ -22,6 +22,7 @@ from .request_guard import RequestGuard
 from .routers import core as core_router
 from .routers import growth as growth_router
 from .routers import habit as habit_router
+from .routers import learning as learning_router
 from .routers import practice as practice_router
 from .services import assessments, course, daily, recordings, spar
 from .services.notifications import NotificationScheduler
@@ -106,6 +107,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(practice_router.router)
     app.include_router(growth_router.router)
     app.include_router(habit_router.router)
+    app.include_router(learning_router.router)
     return app
 
 
