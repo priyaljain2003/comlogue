@@ -166,7 +166,7 @@ private struct LearningCoursePath: View {
                             NavigationLink {
                                 LearningLessonView(model: model, lessonId: lesson.id)
                             } label: {
-                                lessonNode(lesson, number: index * 4 + step + 1)
+                                lessonNode(lesson, number: (course.lessons.firstIndex { $0.id == lesson.id } ?? step) + 1)
                             }
                             .buttonStyle(.plain)
                             .disabled(lesson.isLocked)
