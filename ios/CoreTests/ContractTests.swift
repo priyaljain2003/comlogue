@@ -9,22 +9,30 @@ final class ContractTests: XCTestCase {
         XCTAssertEqual(catalog.courses.first?.id, "crafting_your_story")
         let course = try decode(LearningCourse.self, "learning_course.json")
         XCTAssertEqual(course.units.count, 4)
-        XCTAssertEqual(course.lessons.count, 16)
+        XCTAssertEqual(course.lessons.count, 24)
         XCTAssertEqual(course.nextLesson?.id, "find.notice")
         XCTAssertEqual(course.completionFraction, 0)
         XCTAssertFalse(course.lessons.first?.choices.isEmpty ?? true)
         XCTAssertFalse(course.lessons[1].isLocked)
         XCTAssertTrue(course.returnPractice.isEmpty)
-        XCTAssertNotNil(course.lessons[2].missionId)
+        XCTAssertNotNil(course.lessons.first { $0.id == "find.say" }?.missionId)
+        XCTAssertNotNil(course.lessons.first { $0.id == "find.build" }?.fields.first?.example)
         let result = try decode(LearningResult.self, "learning_result.json")
         XCTAssertTrue(result.accepted)
         XCTAssertEqual(result.course.completedLessons, 1)
-        XCTAssertEqual(result.course.nextLesson?.id, "find.build")
+        XCTAssertEqual(result.course.nextLesson?.id, "find.repair")
         let practice = try decode(LearningPractice.self, "learning_practice.json")
         XCTAssertEqual(practice.completedConversations, 1)
         XCTAssertNotNil(practice.dueAt)
         XCTAssertFalse(practice.isDue)
         XCTAssertNotNil(practice.previousReflection?["tried"])
+    }
+
+    func testLearningDictationDecodesAsReviewableText() throws {
+        let data = Data(#"{"text":"I learned to repair bikes.","needs_review":true}"#.utf8)
+        let result = try JSONCoding.makeDecoder().decode(LearningDictation.self, from: data)
+        XCTAssertTrue(result.needsReview)
+        XCTAssertEqual(result.text, "I learned to repair bikes.")
     }
 
     private static let fixturesDirectory: URL = URL(fileURLWithPath: #filePath)

@@ -64,7 +64,7 @@ def detail(db: Session, user: User, course_id: str, context: str | None = None) 
             if mission_id:
                 status, _ = course_service.mission_status(user, MISSIONS[mission_id], {}, free_id, users.is_pro(user))
                 locked = status == "locked"
-            lessons.append({**{k: v for k, v in lesson.items() if k not in ("answer", "explanation")},
+            lessons.append({**{k: v for k, v in lesson.items() if k not in ("answer", "explanation", "feedback")},
                             "status": "completed" if done else "available",
                             "saved_answers": row.answers if row else {}, "mission_id": mission_id,
                             "practice_locked": locked})
@@ -111,9 +111,13 @@ def submit(db, user, course_id, lesson_id, body: LearningSubmission, *, draft=Fa
     allowed = {f["id"] for f in lesson["fields"]} | ({"choice"} if lesson["kind"] == "check" else set())
     if body.answers.keys() - allowed:
         raise validation("This response contains a field that is not part of the lesson.")
+    if lesson["kind"] == "check" and "choice" in body.answers:
+        if body.answers["choice"] not in {c["id"] for c in lesson["choices"]}:
+            raise validation("Choose one of the answers shown in this exercise.")
     if not draft:
         if lesson["kind"] == "check" and body.answers.get("choice") != lesson["answer"]:
-            return LearningResult(accepted=False, message="Try again. " + lesson["explanation"], course=current)
+            feedback = lesson.get("feedback", {}).get(body.answers.get("choice"), lesson["explanation"])
+            return LearningResult(accepted=False, message=feedback + " Try another answer.", course=current)
         if lesson["kind"] in ("write", "real_life"):
             for f in lesson["fields"]:
                 if len(body.answers.get(f["id"], "")) < 10:

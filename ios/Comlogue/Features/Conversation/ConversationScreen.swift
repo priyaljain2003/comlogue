@@ -31,6 +31,7 @@ struct ConversationScreen: View {
     private var speakerName: String { model.currentSpeaker?.name ?? model.conversation.partner.name }
     private var speakerRole: String { model.currentSpeaker?.role ?? model.conversation.partner.role }
     private var speakerSymbol: String { model.currentSpeaker?.symbol ?? model.conversation.partner.symbol }
+    private var isLearningCourse: Bool { model.conversation.missionId?.hasPrefix("crafting_your_story.") == true }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -115,18 +116,26 @@ struct ConversationScreen: View {
                 ParticipantStrip(participants: participants, speakingId: model.currentSpeaker?.id,
                                  isSpeaking: model.phase == .partnerSpeaking)
             }
-            ZStack {
-                VoiceOrb.tinted(partnerColor, level: model.partnerLevel, isActive: model.phase == .partnerSpeaking || model.phase == .sending)
-                    .frame(width: model.conversation.isGroup ? 140 : 170, height: model.conversation.isGroup ? 140 : 170)
-                Image(systemName: SymbolName.safe(speakerSymbol))
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.92))
+            if isLearningCourse {
+                CoachAvatar(speaking: model.phase == .partnerSpeaking,
+                            listening: model.phase == .recording && model.recorder.state == .recording,
+                            thinking: model.phase == .sending || model.phase == .checking,
+                            level: model.phase == .recording ? model.recorder.level : model.partnerLevel, color: partnerColor)
+                    .padding(.top, 8)
+            } else {
+                ZStack {
+                    VoiceOrb.tinted(partnerColor, level: model.partnerLevel, isActive: model.phase == .partnerSpeaking || model.phase == .sending)
+                        .frame(width: model.conversation.isGroup ? 140 : 170, height: model.conversation.isGroup ? 140 : 170)
+                    Image(systemName: SymbolName.safe(speakerSymbol))
+                        .font(.system(size: 34, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                }
+                .padding(.top, 8)
+                .animation(.easeInOut(duration: 0.3), value: speakerName)
             }
-            .padding(.top, 8)
-            .animation(.easeInOut(duration: 0.3), value: speakerName)
             VStack(spacing: 2) {
                 Text(speakerName).font(.headlineRounded).foregroundStyle(Theme.ink)
-                Text(speakerRole).font(.caption).foregroundStyle(Theme.inkSecondary)
+                Text(isLearningCourse ? "AI practice partner · \(speakerRole)" : speakerRole).font(.caption).foregroundStyle(Theme.inkSecondary)
             }
             if let line = model.partnerLine {
                 VStack(alignment: .leading, spacing: 10) {
@@ -152,6 +161,13 @@ struct ConversationScreen: View {
                 }
                 .card()
                 .animation(.easeInOut, value: line.index)
+            }
+            if isLearningCourse, let turn = model.conversation.usableUserTurns.last {
+                VStack(alignment: .leading, spacing: 6) {
+                    Eyebrow("YOUR LAST ANSWER")
+                    Text(turn.text).font(.subheadline).foregroundStyle(Theme.inkSecondary)
+                    Button("See full transcript") { model.showTranscript = true }.font(.caption.weight(.semibold))
+                }.frame(maxWidth: .infinity, alignment: .leading).card()
             }
             if let target = model.conversation.setup.targetBehavior, !target.isEmpty {
                 HStack(alignment: .top, spacing: 10) {

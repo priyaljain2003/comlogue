@@ -1,21 +1,35 @@
 """The learning catalog has its own progress, separate from assessments and goal tracks."""
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, File, Form, UploadFile
 from sqlalchemy.orm import Session
 
-from ..deps import current_user, get_db
+from ..core import AppServices
+from ..deps import current_user, get_db, get_services, save_upload
 from ..learning_schemas import (
     LearningCatalog,
     LearningContextRequest,
     LearningCourse,
+    LearningDictation,
     LearningPractice,
     LearningPracticeSubmission,
     LearningResult,
     LearningSubmission,
 )
 from ..models import User
-from ..services import learning, learning_practice
+from ..services import learning, learning_dictation, learning_practice
 
 router = APIRouter(prefix="/v1/learning/courses", tags=["learning"])
+
+
+@router.post("/{course_id}/lessons/{lesson_id}/dictation", response_model=LearningDictation)
+def dictate(course_id: str, lesson_id: str, context: str = Form(...), field_id: str = Form(...),
+            audio: UploadFile = File(...), svc: AppServices = Depends(get_services),
+            db: Session = Depends(get_db), user: User = Depends(current_user)):
+    learning_dictation.validate_target(db, user, course_id, lesson_id, context, field_id)
+    upload = save_upload(audio, min(learning_dictation.MAX_BYTES, svc.settings.max_upload_bytes))
+    try:
+        return learning_dictation.transcribe(svc, user, upload.path)
+    finally:
+        upload.cleanup()
 
 
 @router.get("", response_model=LearningCatalog)

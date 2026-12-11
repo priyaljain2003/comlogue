@@ -9,6 +9,7 @@ struct LearningField: Codable, Hashable, Sendable, Identifiable {
     let id: String
     let label: String
     let hint: String
+    let example: String?
 }
 
 struct LearningChoice: Codable, Hashable, Sendable, Identifiable {
@@ -106,6 +107,11 @@ struct LearningResult: Codable, Sendable {
     let accepted: Bool
     let message: String
     let course: LearningCourse
+}
+
+struct LearningDictation: Codable, Sendable {
+    let text: String
+    let needsReview: Bool
 }
 
 struct LearningPractice: Codable, Sendable, Identifiable {
